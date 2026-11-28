@@ -1,4 +1,33 @@
 const renderedDiscoveryIds = new Set();
+const queuedDiscoveryIds = new Set();
+
+function queueUpgradeContent(upgradeId) {
+    if (!upgradeId || typeof game === "undefined") return false;
+
+    const item = game.unlockingUpgrades?.[upgradeId] || game.Upgrades?.[upgradeId];
+    if (item?.wantsContent !== true || !item.content || renderedDiscoveryIds.has(upgradeId) || queuedDiscoveryIds.has(upgradeId)) {
+        return false;
+    }
+
+    const delayTicks = Math.max(1, Number(item.contentDelayTicks) || 1);
+    const queueItem = {
+        upgradeId,
+        displayAtTick: game.tickCount + delayTicks,
+        queueOrder: game.contentQueueOrder++
+    };
+    game.contentQueue.push(queueItem);
+    game.contentQueue.sort((a, b) => a.displayAtTick - b.displayAtTick || a.queueOrder - b.queueOrder);
+    queuedDiscoveryIds.add(upgradeId);
+    return true;
+}
+
+function processUpgradeContentQueue() {
+    while (game.contentQueue.length && game.contentQueue[0].displayAtTick <= game.tickCount) {
+        const { upgradeId } = game.contentQueue.shift();
+        queuedDiscoveryIds.delete(upgradeId);
+        renderUnlockedContent(upgradeId);
+    }
+}
 
 function renderUnlockedContent(upgradeId) {
     if (!upgradeId || renderedDiscoveryIds.has(upgradeId)) return;
@@ -8,7 +37,7 @@ function renderUnlockedContent(upgradeId) {
     if (!panel || !entries || typeof game === "undefined") return;
 
     const item = game.unlockingUpgrades?.[upgradeId] || game.Upgrades?.[upgradeId];
-    if (!item?.content || !item.contentRevealed) return;
+    if (item?.wantsContent !== true || !item.content || !item.contentRevealed) return;
 
     for (const oldEntry of entries.children) {
         const currentOpacity = Number(oldEntry.style.opacity || 1);
@@ -39,16 +68,4 @@ function renderUnlockedContent(upgradeId) {
     entries.prepend(article);
     renderedDiscoveryIds.add(upgradeId);
     panel.hidden = false;
-}
-
-// Keep purchase logic in mang.js intact and pass its ID into the discovery renderer.
-for (const actionName of ["upgradeFunction", "upgradeUnlockFunction"]) {
-    const originalAction = window[actionName];
-    if (typeof originalAction !== "function") continue;
-
-    window[actionName] = function (upgradeId, ...args) {
-        const purchased = originalAction.call(this, upgradeId, ...args);
-        if (purchased) renderUnlockedContent(upgradeId);
-        return purchased;
-    };
 }

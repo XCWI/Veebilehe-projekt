@@ -2,7 +2,7 @@ function getUpgradeCosts(upgrade) {
     return Object.entries(upgrade.upgradeCostCategories || {}).map(
         ([resource, multiplier]) => [
             resource,
-            Math.ceil(upgrade.initialCost * (upgrade.costPerLevel ** upgrade.level) * multiplier)
+            Math.ceil(upgrade.initialCost * (upgrade.costPerLevel*2 ** (upgrade.level*2)) * multiplier)
         ]
     );
 }
@@ -15,7 +15,7 @@ function getUpgradeBonus(upgrade) {
     return Object.entries(upgrade.productionBonuses || {}).map(
         ([resource, multiplier]) => [
             resource,
-            Math.floor(upgrade.initialBonus * (upgrade.bonusPerLevel ** upgrade.level) * multiplier)
+            Math.floor(upgrade.initialBonus + upgrade.bonusPerLevel * upgrade.level * multiplier)
         ]
     );
 }

@@ -2,6 +2,24 @@
 
 // proovib hoida kindlat keelt läbi koodi
 // also lugesin, et js kasutatakse camelCase, seega proovime seda kasutada
+function createRateUpgrade(name, category, initialCost, costResources, productionBonuses, storyText = "") {
+    return {
+        name,
+        category,
+        unlocked: 1,
+        level: 0,
+        maxLevel: 3,
+        initialCost,
+        costPerLevel: 1.6,
+        initialBonus: 1,
+        productionBonuses,
+        bonusPerLevel: 1.2,
+        upgradeCostCategories: costResources,
+        wantsContent: Boolean(storyText),
+        ...(storyText ? { content: { title: name, text: storyText, image: "", imageAlt: "" } } : {})
+    };
+}
+
 class incrementalGame {
     constructor() {
         this.gameRunning = 1;
@@ -26,6 +44,10 @@ class incrementalGame {
         this.ironRate = 1;
 
         this.discoveredContinents = [];
+        this.unlockedUpgradeCategories = ["farming", "buildings", "wood", "mining", "knowledge", "nature", "continents"];
+        this.tickCount = 0;
+        this.contentQueue = [];
+        this.contentQueueOrder = 0;
 
         this.unlockingUpgrades = {
             Africa: {
@@ -37,7 +59,8 @@ class incrementalGame {
                 initialCost: 0,
                 costPerLevel: 1,
                 upgradeCostCategories: {},
-                unlockedUpgrades: [ "betterSaws", "Europe" ],
+                unlockedUpgrades: [ "betterSaws", "Europe", "coastalMigration", "regionalKnowledge" ],
+                wantsContent: true,
                 content: { title: "Africa", text: "Add your Africa story here.", image: "", imageAlt: "" },
             },
             Europe: {
@@ -49,7 +72,8 @@ class incrementalGame {
                 initialCost: 0,
                 costPerLevel: 1,
                 upgradeCostCategories: {},
-                unlockedUpgrades: [  ],
+                unlockedUpgrades: [ "Asia" ],
+                wantsContent: true,
                 content: { title: "Europe", text: "Add your Europe story here.", image: "", imageAlt: "" },
             },
             Asia: {
@@ -61,7 +85,8 @@ class incrementalGame {
                 initialCost: 0,
                 costPerLevel: 1,
                 upgradeCostCategories: {},
-                unlockedUpgrades: [ "betterSaws" ],
+                unlockedUpgrades: [ "betterSaws", "beringiaWait" ],
+                wantsContent: true,
                 content: { title: "Asia", text: "Add your Asia story here.", image: "", imageAlt: "" },
             },
             Australia: {
@@ -73,7 +98,8 @@ class incrementalGame {
                 initialCost: 0,
                 costPerLevel: 1,
                 upgradeCostCategories: {},
-                unlockedUpgrades: [ "betterSaws" ],
+                unlockedUpgrades: [ "betterSaws", "islandWaypoints" ],
+                wantsContent: true,
                 content: { title: "Australia", text: "Add your Australia story here.", image: "", imageAlt: "" },
             },
             Americas: {
@@ -86,7 +112,36 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
+                wantsContent: true,
                 content: { title: "Americas", text: "Add your Americas story here.", image: "", imageAlt: "" },
+            },
+            coastalMigration: {
+                name: "Coastal Migration", category: "exploration", unlocked: 1, level: 0, maxLevel: 1,
+                initialCost: 8, costPerLevel: 1, upgradeCostCategories: { food: 1, knowledge: 1 },
+                unlockedUpgrades: ["seaCrossings"],
+                wantsContent: true,
+                content: { title: "Coastal Migration", text: "Following the coast opens new routes and reveals unfamiliar habitats." }
+            },
+            seaCrossings: {
+                name: "Sea Crossings", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
+                initialCost: 14, costPerLevel: 1, upgradeCostCategories: { wood: 1, food: 1, knowledge: 1 },
+                unlockedUpgrades: ["Australia", "islandWaypoints"],
+                wantsContent: true,
+                content: { title: "Sea Crossings", text: "Boats carry people across the sea to Sahul and nearby islands." }
+            },
+            beringiaWait: {
+                name: "Beringia Waiting Period", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
+                initialCost: 16, costPerLevel: 1, upgradeCostCategories: { food: 1, knowledge: 1 },
+                unlockedUpgrades: ["Americas"],
+                wantsContent: true,
+                content: { title: "Beringia", text: "The community pauses to prepare supplies and learn the region before continuing south." }
+            },
+            islandWaypoints: {
+                name: "Island Waypoints", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
+                initialCost: 18, costPerLevel: 1, upgradeCostCategories: { wood: 1, knowledge: 1 },
+                unlockedUpgrades: [],
+                wantsContent: true,
+                content: { title: "Island Waypoints", text: "Isolated island species are especially vulnerable to hunting and introduced animals." }
             },
             fire: {
                 name: "Fire",
@@ -98,7 +153,40 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: { knowledge: 4, wood: 1.2 },
                 unlockedUpgrades: [  ],
+                wantsContent: true,
                 content: { title: "Fire", text: "Add your fire discovery here.", image: "", imageAlt: "" },
+            },
+            huntingGroupUnlock: {
+                name: "Hunting and Gathering Traditions", category: "category", unlocked: 1, level: 0, maxLevel: 1,
+                initialCost: 8, costPerLevel: 1, upgradeCostCategories: { food: 1, knowledge: 1 },
+                unlockedUpgrades: ["spearsAtlatls", "trackingSkills", "travelGroupUnlock"],
+                unlockedCategories: ["hunting"],
+                wantsContent: true,
+                content: { title: "Hunting and Gathering", text: "New techniques improve food gathering and let communities respond to changing wildlife." }
+            },
+            travelGroupUnlock: {
+                name: "Travel and Navigation", category: "category", unlocked: 0, level: 0, maxLevel: 1,
+                initialCost: 12, costPerLevel: 1, upgradeCostCategories: { wood: 2, knowledge: 2 },
+                unlockedUpgrades: ["sewnClothing", "hideShelters", "simpleRafts", "oceanBoats", "routeMarkers", "societyGroupUnlock"],
+                unlockedCategories: ["travel"],
+                wantsContent: true,
+                content: { title: "Travel and Navigation", text: "Clothing, shelters, and boats open routes into new climates and across the sea." }
+            },
+            societyGroupUnlock: {
+                name: "Society and Trade", category: "category", unlocked: 0, level: 0, maxLevel: 1,
+                initialCost: 18, costPerLevel: 1, upgradeCostCategories: { food: 2, knowledge: 2 },
+                unlockedUpgrades: ["sharedCamps", "regionalExchange", "tradeRoutes", "industryGroupUnlock"],
+                unlockedCategories: ["society"],
+                wantsContent: true,
+                content: { title: "Society and Trade", text: "Larger communities share knowledge, tools, and resources across regions." }
+            },
+            industryGroupUnlock: {
+                name: "Industry", category: "category", unlocked: 0, level: 0, maxLevel: 1,
+                initialCost: 28, costPerLevel: 1, upgradeCostCategories: { iron: 2, knowledge: 3 },
+                unlockedUpgrades: ["waterMills", "coalSteam", "mechanizedFarming", "massProduction"],
+                unlockedCategories: ["industry"],
+                wantsContent: true,
+                content: { title: "Industry", text: "New sources of power multiply production and increase demand for materials." }
             },
         };
 
@@ -107,7 +195,7 @@ class incrementalGame {
             hoeUpgrade: {
                 name: "Improved hoe",
                 category: "farming",
-                unlocked: 0,
+                unlocked: 1,
                 level: 0,
                 maxLevel: 4,
                 initialCost: 20,
@@ -115,12 +203,13 @@ class incrementalGame {
                 initialBonus: 1,
                 productionBonuses: { food: 4 },
                 bonusPerLevel: 1.2,
-                upgradeCostCategories: { wood: 1.2, food: 0.8 }
+                upgradeCostCategories: { wood: 1.2, food: 0.8 },
+                wantsContent: false
             },
             pickaxeUpgrade: {
                 name: "Stone tools",
                 category: "mining",
-                unlocked: 0,
+                unlocked: 1,
                 level: 0,
                 maxLevel: 4,
                 initialCost: 20,
@@ -128,12 +217,13 @@ class incrementalGame {
                 initialBonus: 1,
                 productionBonuses: { knowledge: 4, iron: 2 },
                 bonusPerLevel: 1.2,
-                upgradeCostCategories: { wood: 1.2 }
+                upgradeCostCategories: { wood: 1.2 },
+                wantsContent: false
             },
             betterAxes: {
                 name: "Better axes",
                 category: "wood",
-                unlocked: 0,
+                unlocked: 1,
                 level: 0,
                 maxLevel: 20,
                 initialCost: 20,
@@ -141,7 +231,8 @@ class incrementalGame {
                 initialBonus: 1,
                 productionBonuses: { wood: 4 },
                 bonusPerLevel: 1.2,
-                upgradeCostCategories: { wood: 1.2, knowledge: 4 }
+                upgradeCostCategories: { wood: 1.2, knowledge: 4 },
+                wantsContent: false
             },
             betterSaws: {
                 name: "Better saws",
@@ -155,12 +246,13 @@ class incrementalGame {
                 productionBonuses: { wood: 4, iron: 1 },
                 bonusPerLevel: 1.2,
                 upgradeCostCategories: { wood: 1.2 , iron: 2, knowledge: 4},
+                wantsContent: true,
                 content: { title: "Better saws", text: "Add your saws discovery here.", image: "", imageAlt: "" }
             },
             school: {
                 name: "School",
                 category: "knowledge",
-                unlocked: 0,
+                unlocked: 1,
                 level: 0,
                 maxLevel: 4,
                 initialCost: 20,
@@ -168,9 +260,58 @@ class incrementalGame {
                 initialBonus: 1,
                 productionBonuses: { knowledge: 4 },
                 bonusPerLevel: 1.2,
-                upgradeCostCategories: { wood: 1.2 , stone: 2, knowledge: 2}
+                upgradeCostCategories: { wood: 1.2 , stone: 2, knowledge: 2},
+                wantsContent: false
             }
         };
+
+        // New upgrade ideas use the resource-rate effects supported by the current game systems.
+        Object.assign(this.Upgrades, {
+            seedSelection: createRateUpgrade("Seed Selection", "farming", 8, { food: 0.5, knowledge: 1 }, { food: 3 }),
+            irrigationCanals: createRateUpgrade("Irrigation Canals", "farming", 18, { wood: 0.5, stone: 1 }, { food: 4 }),
+            terraceFarming: createRateUpgrade("Terrace Farming", "farming", 22, { stone: 1, knowledge: 1 }, { food: 3 }),
+
+            storagePits: createRateUpgrade("Storage Pits", "buildings", 8, { wood: 1, knowledge: 0.5 }, { food: 2 }),
+            permanentShelters: createRateUpgrade("Permanent Shelters", "buildings", 12, { wood: 1, stone: 1 }, { food: 1 }),
+            granaries: createRateUpgrade("Granaries", "buildings", 16, { wood: 1, stone: 0.5 }, { food: 3 }),
+            villageWorkshops: createRateUpgrade("Village Workshops", "buildings", 16, { wood: 1, knowledge: 1 }, { wood: 2, stone: 1 }),
+            sanitation: createRateUpgrade("Sanitation", "buildings", 22, { stone: 1, knowledge: 1.5 }, { knowledge: 2 }),
+
+            sledgesRollers: createRateUpgrade("Sledges and Rollers", "wood", 14, { wood: 1, knowledge: 1 }, { wood: 2, stone: 2 }),
+            timberFrames: createRateUpgrade("Timber Frames", "wood", 18, { wood: 1.5, iron: 0.5 }, { wood: 2, food: 1 }),
+
+            stoneBlades: createRateUpgrade("Stone Blades", "mining", 8, { stone: 1, knowledge: 0.5 }, { food: 2, stone: 1 }),
+            openPitQuarries: createRateUpgrade("Open-Pit Quarries", "mining", 14, { wood: 1, stone: 1 }, { stone: 3, iron: 1 }),
+            oreSmelting: createRateUpgrade("Ore Smelting", "mining", 18, { wood: 1, stone: 1, knowledge: 1 }, { iron: 2, knowledge: 1 }),
+            improvedFurnaces: createRateUpgrade("Improved Furnaces", "mining", 24, { iron: 1, knowledge: 1.5 }, { iron: 3 }),
+
+            oralTraditions: createRateUpgrade("Oral Traditions", "knowledge", 8, { food: 1 }, { knowledge: 2 }),
+            seasonalCalendars: createRateUpgrade("Seasonal Calendars", "knowledge", 12, { food: 1, knowledge: 0.5 }, { food: 2, knowledge: 1 }),
+            navigationLore: createRateUpgrade("Navigation Lore", "knowledge", 16, { wood: 1, knowledge: 1 }, { knowledge: 3 }),
+            sharedTechniques: createRateUpgrade("Shared Techniques", "knowledge", 20, { food: 1, knowledge: 1.5 }, { knowledge: 3, wood: 1 }),
+            naturalistRecords: createRateUpgrade("Naturalist Records", "knowledge", 22, { knowledge: 2 }, { knowledge: 3 }),
+            regionalKnowledge: createRateUpgrade("Regional Knowledge", "knowledge", 18, { food: 1, knowledge: 1 }, { knowledge: 3 }),
+
+            fireKnowledge: createRateUpgrade("Fire Knowledge", "nature", 8, { wood: 1, knowledge: 1 }, { food: 2, knowledge: 1 }, "Controlled fire helps people cook, travel, and change landscapes."),
+
+            spearsAtlatls: createRateUpgrade("Spears and Atlatls", "hunting", 8, { wood: 1, knowledge: 0.5 }, { food: 4 }),
+            trackingSkills: createRateUpgrade("Tracking Skills", "hunting", 10, { food: 1, knowledge: 0.5 }, { food: 2, knowledge: 1 }),
+
+            sewnClothing: createRateUpgrade("Sewn Clothing", "travel", 10, { food: 1, knowledge: 1 }, { food: 2 }),
+            hideShelters: createRateUpgrade("Hide Shelters", "travel", 12, { wood: 1, food: 1 }, { food: 2 }),
+            simpleRafts: createRateUpgrade("Simple Rafts", "travel", 14, { wood: 2, knowledge: 1 }, { wood: 2, knowledge: 1 }),
+            oceanBoats: createRateUpgrade("Ocean-Going Boats", "travel", 24, { wood: 2, iron: 1, knowledge: 2 }, { wood: 3, knowledge: 2 }),
+            routeMarkers: createRateUpgrade("Route Markers", "travel", 18, { wood: 1, knowledge: 2 }, { knowledge: 3 }),
+
+            sharedCamps: createRateUpgrade("Shared Camps", "society", 10, { food: 1, wood: 1 }, { food: 2, knowledge: 1 }),
+            regionalExchange: createRateUpgrade("Regional Exchange", "society", 16, { food: 1, knowledge: 1 }, { knowledge: 2, wood: 1 }),
+            tradeRoutes: createRateUpgrade("Trade Routes", "society", 22, { wood: 1, iron: 1, knowledge: 1 }, { knowledge: 3, food: 2 }),
+
+            waterMills: createRateUpgrade("Water Mills", "industry", 18, { wood: 1, stone: 1, knowledge: 1 }, { wood: 3, stone: 2 }),
+            coalSteam: createRateUpgrade("Coal and Steam", "industry", 28, { iron: 1.5, knowledge: 2 }, { iron: 4, wood: 2 }),
+            mechanizedFarming: createRateUpgrade("Mechanized Farming", "industry", 30, { iron: 2, knowledge: 2 }, { food: 5 }),
+            massProduction: createRateUpgrade("Mass Production", "industry", 34, { iron: 2, knowledge: 2 }, { wood: 3, iron: 3 })
+        });
 
         this.gameStoryUpates = {
 
@@ -178,6 +319,7 @@ class incrementalGame {
     }
 
     gameTick() {   
+        this.tickCount += 1;
         // Arvutab uue populatsiooni ja kontrollib, kas populatsioon on ületanud limiidi
         this.population = Math.min(this.population * (1 + this.growthRate), this.populationCap);
         // Arvutab teisi stat
@@ -194,6 +336,9 @@ class incrementalGame {
 const game = new incrementalGame;
 function updateInfo() {
     game.gameTick();
+    if (typeof processUpgradeContentQueue === "function") {
+        processUpgradeContentQueue();
+    }
     renderStats();
     if (typeof refreshUpgradeAffordability === "function") {
         refreshUpgradeAffordability();
