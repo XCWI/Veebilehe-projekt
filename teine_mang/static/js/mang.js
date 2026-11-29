@@ -367,7 +367,7 @@ class incrementalGame {
     }
 
     consumeFood() {
-        const foodPerPersonPerSecond = 0.006 / 60;
+        const foodPerPersonPerSecond = 0.0005 / 60;
         const requiredFood = this.population * foodPerPersonPerSecond;
         const consumedFood = Math.min(this.food, requiredFood);
         const foodShortfall = requiredFood - consumedFood;

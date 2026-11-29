@@ -120,9 +120,17 @@ function showUpgradeCategory(category) {
         }
         // lisab kõik loodud elemendid nupu alla
         item.append(name, linebreak, cost, linebreak2, upgradeBonus);
+
+        if (upgrade.category?.toLowerCase() === "continent" && !item.disabled) {
+            const requirement = document.createElement("span");
+            requirement.className = "population-requirement";
+            item.append(document.createElement("br"), requirement);
+        }
+
         // lisab nupu suurde tabelisse
         list.append(item);
     }
+    refreshUpgradeAffordability();
 }
 
 function renderUpgradeCategoryTabs() {
@@ -151,10 +159,24 @@ function renderUpgradeCategoryTabs() {
 }
 
 function refreshUpgradeAffordability() {
+    const populationPercent = (game.population / game.populationCap) * 100;
+    const meetsPopulationRequirement = game.population >= game.populationCap * 0.7;
+
     document.querySelectorAll(".upgrade-item[data-upgrade-id]").forEach((item) => {
         const upgradeId = item.dataset.upgradeId;
         const upgrade = game.Upgrades?.[upgradeId] || game.unlockingUpgrades?.[upgradeId];
-        const canUpgrade = upgrade && upgrade.level < upgrade.maxLevel && isEnoughResource(getUpgradeCosts(upgrade));
+        const requirement = item.querySelector(".population-requirement");
+
+        if (requirement) {
+            requirement.textContent =
+                `Population required: 70% of cap (current: ${Math.floor(populationPercent)}%)`;
+        }
+
+        const canUpgrade = upgrade &&
+            upgrade.level < upgrade.maxLevel &&
+            isEnoughResource(getUpgradeCosts(upgrade)) &&
+            (!requirement || meetsPopulationRequirement);
+
         item.classList.toggle("affordable", Boolean(canUpgrade));
     });
 }

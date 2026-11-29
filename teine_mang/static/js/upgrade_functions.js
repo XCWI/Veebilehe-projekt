@@ -52,6 +52,13 @@ function upgradeUnlockFunction(upgradeId) {
     const upgrade = game.unlockingUpgrades[upgradeId];
     if (!upgrade || upgrade.level >= upgrade.maxLevel) return false;
 
+    // vaatab, kas 70% populatsiooni limiidist on saadud
+    if (
+    upgrade.category?.toLowerCase() === "continent" &&
+    game.population < game.populationCap * 0.7
+    ) {
+    return false;
+}
     const costs = getUpgradeCosts(upgrade);
 
     if (!isEnoughResource(costs)) return false;
@@ -78,6 +85,7 @@ function upgradeUnlockFunction(upgradeId) {
     if (upgrade.category?.toLowerCase() === "continent") {
         if (!game.discoveredContinents.includes(upgrade.name)) {
             game.discoveredContinents.push(upgrade.name);
+            game.populationCap += 2000000;
         }
         renderDiscoveredContinents();
     }
