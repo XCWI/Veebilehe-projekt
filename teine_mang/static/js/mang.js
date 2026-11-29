@@ -38,7 +38,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws", "Europe" ],
-                content: { title: "Africa", text: "Add your Africa story here.", image: "", imageAlt: "" },
+                content: { title: "Africa", text: "Add your Africa story here.", image: "../static/js/story_pildid/africa.png", imageAlt: "" },
             },
             Europe: {
                 name: "Europe",
@@ -50,7 +50,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [  ],
-                content: { title: "Europe", text: "Add your Europe story here.", image: "", imageAlt: "" },
+                content: { title: "Europe", text: "Add your Europe story here.", image: "../static/js/story_pildid/europe.png", imageAlt: "" },
             },
             Asia: {
                 name: "Asia",
@@ -62,7 +62,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
-                content: { title: "Asia", text: "Add your Asia story here.", image: "", imageAlt: "" },
+                content: { title: "Asia", text: "Add your Asia story here.", image: "../static/js/story_pildid/asia.png", imageAlt: "" },
             },
             Australia: {
                 name: "Australia",
@@ -74,7 +74,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
-                content: { title: "Australia", text: "Add your Australia story here.", image: "", imageAlt: "" },
+                content: { title: "Australia", text: "Add your Australia story here.", image: "../static/js/story_pildid/oceania.png", imageAlt: "" },
             },
             Americas: {
                 name: "Americas",
@@ -86,7 +86,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
-                content: { title: "Americas", text: "Add your Americas story here.", image: "", imageAlt: "" },
+                content: { title: "Americas", text: "Add your Americas story here.", image: "../static/js/story_pildid/south_america.png", imageAlt: "" },
             },
             fire: {
                 name: "Fire",
@@ -98,7 +98,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: { knowledge: 4, wood: 1.2 },
                 unlockedUpgrades: [  ],
-                content: { title: "Fire", text: "Add your fire discovery here.", image: "", imageAlt: "" },
+                content: { title: "Fire", text: "Add your fire discovery here.", image: "../static/js/story_pildid/fire.png", imageAlt: "" },
             },
         };
 
