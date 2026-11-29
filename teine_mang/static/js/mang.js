@@ -1,7 +1,7 @@
-// Siia lisada töötav mängu loogika.
-
-// proovib hoida kindlat keelt läbi koodi
+// proovib hoida kindlat keelt läbi koodi. Kood ise jargib inglise keelt, aga kommentaarid on eesti keeles
 // also lugesin, et js kasutatakse camelCase, seega proovime seda kasutada
+
+// funktsioon, millega lisada upgrade hõlbsamalt
 function createRateUpgrade(name, category, initialCost, costResources, productionBonuses, storyText = "") {
     return {
         name,
@@ -22,8 +22,10 @@ function createRateUpgrade(name, category, initialCost, costResources, productio
 
 class incrementalGame {
     constructor() {
+        // kas mäng jookseb indikaator
         this.gameRunning = 1;
         
+        // erinevad statid ja nende juurde tulemise rate
         this.population = 9905.0; // Algne populatsioon
         this.growthRate =  0.1; // Kasvu määr (1%)
         this.populationCap = 1000000; // Maksimaale populatsioon
@@ -43,23 +45,37 @@ class incrementalGame {
         this.iron = 0;
         this.ironRate = 1;
 
+        // list kontinentidest, mis on avastatud 
         this.discoveredContinents = [];
+
+        // erinevad upgrade kategooriad
         this.unlockedUpgradeCategories = ["farming", "buildings", "wood", "mining", "knowledge", "nature", "continents"];
+        
+        // mängu ticki lugeja
         this.tickCount = 0;
+
+        // loogika, et kuvada storyt pärast ettenähtud aega
         this.contentQueue = [];
         this.contentQueueOrder = 0;
 
+        // upgrade list, mis ei lisa ratele midagi juurde, kuid mis avavad teisi upgrade
         this.unlockingUpgrades = {
             Africa: {
                 name: "Africa",
                 category: "continent",
+                // unlocked näitab, kas upgrade on avastatue, kui unlocked = 0, siis mingi unlockinUpgrade peaks selle avama
                 unlocked: 1,
                 level: 0,
                 maxLevel: 1,
+                // upgrade hind arvutatakse järgneva valemi alusel initialCost * (costPerLevel*2 ** (level*2)) * multiplier
+                // multiplier tähendab upgraeCostCategories tulenevat kordajat, koos vastava ressursiga
                 initialCost: 0,
                 costPerLevel: 1,
+                // tühi upgradeCostCategories tähendab, et upgrade ei võta ühestki ressursist midagi
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws", "Europe" ],
+                // wantsContent annab teada, et tema content tuleks lisada kuvamise järjekorda
+                wantsContent: true,
                 content: { title: "Africa", text: "Add your Africa story here.", image: "../static/js/story_pildid/africa.png", imageAlt: "" },
             },
             Europe: {
@@ -72,6 +88,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [  ],
+                wantsContent: true,
                 content: { title: "Europe", text: "Add your Europe story here.", image: "../static/js/story_pildid/europe.png", imageAlt: "" },
             },
             Asia: {
@@ -84,6 +101,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
+                wantsContent: true,
                 content: { title: "Asia", text: "Add your Asia story here.", image: "../static/js/story_pildid/asia.png", imageAlt: "" },
             },
             Australia: {
@@ -96,6 +114,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
+                wantsContent: true,
                 content: { title: "Australia", text: "Add your Australia story here.", image: "../static/js/story_pildid/oceania.png", imageAlt: "" },
             },
             Americas: {
@@ -108,6 +127,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
+                wantsContent: true,
                 content: { title: "Americas", text: "Add your Americas story here.", image: "../static/js/story_pildid/south_america.png", imageAlt: "" },
             },
             coastalMigration: {
@@ -184,7 +204,8 @@ class incrementalGame {
             },
         };
 
-
+        // Upgrades aga just lisab ratele, kuid ei ava ühtegi teist upgrade
+        // üldine struktuur on sama
         this.Upgrades = {
             hoeUpgrade: {
                 name: "Improved hoe",
@@ -194,9 +215,13 @@ class incrementalGame {
                 maxLevel: 4,
                 initialCost: 20,
                 costPerLevel: 1.4,
+                // bonus lisandub vastavale ratele
+                // seda arvutatakse järgneva valemi alusel initialBonus + bonusPerLevel * level * multiplier
+                // kus multiplier tähendab vastava ressursi kordajat upgradeCostCategories
                 initialBonus: 1,
                 productionBonuses: { food: 4 },
                 bonusPerLevel: 1.2,
+                // näiteks järgnev upgradeCostCategoris näitab, et woodRate-le lisandub 1 + 1.2 * 0 * 1.2, kui hetkel level = 0
                 upgradeCostCategories: { wood: 1.2, food: 0.8 },
                 wantsContent: false
             },
@@ -259,7 +284,7 @@ class incrementalGame {
             }
         };
 
-        // New upgrade ideas use the resource-rate effects supported by the current game systems.
+        // Lisatakse veel upgrade kasutades createRateUpgrade funktsiooni.
         Object.assign(this.Upgrades, {
             seedSelection: createRateUpgrade("Seed Selection", "farming", 8, { food: 0.5, knowledge: 1 }, { food: 3 }),
             irrigationCanals: createRateUpgrade("Irrigation Canals", "farming", 18, { wood: 0.5, stone: 1 }, { food: 4 }),
@@ -306,10 +331,6 @@ class incrementalGame {
             mechanizedFarming: createRateUpgrade("Mechanized Farming", "industry", 30, { iron: 2, knowledge: 2 }, { food: 5 }),
             massProduction: createRateUpgrade("Mass Production", "industry", 34, { iron: 2, knowledge: 2 }, { wood: 3, iron: 3 })
         });
-
-        this.gameStoryUpates = {
-
-        }
     }
 
     gameTick() {   
@@ -323,14 +344,17 @@ class incrementalGame {
         this.stone += this.stoneRate;
         this.iron += this.ironRate;
 
-        // Peaks lisama veel stat e
         
         }
 }
+// tekitab objekti incrementalGame klassiga
 const game = new incrementalGame;
+
 function updateInfo() {
     game.gameTick();
+    // kontrollib kas funktsioon eksisteerib
     if (typeof processUpgradeContentQueue === "function") {
+        // vaadata game_unlocking_list_logic.js
         processUpgradeContentQueue();
     }
     renderStats();
@@ -340,24 +364,32 @@ function updateInfo() {
 }
 
 function renderStats() {
+    // võtab kõik elemendid, millel on klass stat-value
     for (const stat of document.getElementsByClassName("stat-value")) {
+        // võtab iga selle elemendi id ning juhul kui selle id nimeline mängu stat eksisteerib,
+        // paneb ta selle elemendi tekstiks selle ümardatud väärtuse
         stat.textContent = Math.round(game[stat.id]);
     }
 }
+
 let gameTicker = null;
+// kontrollib start nupu loogikat
 async function startStopGame() {
+    // kontrollib kas gameTicker on null
     if (gameTicker !== null) return;
+    // teeb gameTickerist setInterval funktsiooni, mis iga 1000 millisekundi tagant kutsub funktsiooni updateInfo
     gameTicker = setInterval(updateInfo, 1000);
+    // eemaldab start nupu pärast vajutamist
     const startButton = document.getElementById("start_btn");
     if (startButton) startButton.remove();
 }
 
 
-
+// updateb paremal pool olevat continent infot
 function renderDiscoveredContinents() {
+    // võtab elemendi id-ga discoverredContinents ning kontrollib kas see eksisteerib
     const display = document.getElementById("discoveredContinents");
     if (!display) return;
+    // annab selle väärtuseks discoveredContinets listi ning liidab need komadega
     display.textContent = game.discoveredContinents.join(", ") || "None";
 }
-
-document.addEventListener("DOMContentLoaded", renderDiscoveredContinents);
