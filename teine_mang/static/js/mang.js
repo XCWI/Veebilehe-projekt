@@ -92,7 +92,7 @@ class incrementalGame {
                 initialCost: 0,
                 costPerLevel: 1,
                 upgradeCostCategories: {},
-                unlockedUpgrades: [  ],
+                unlockedUpgrades: [ "betterSaws", "Asia" ],
                 wantsContent: true,
                 content: {
                     title: "Europe",
@@ -110,7 +110,7 @@ class incrementalGame {
                 initialCost: 0,
                 costPerLevel: 1,
                 upgradeCostCategories: {},
-                unlockedUpgrades: [ "betterSaws" ],
+                unlockedUpgrades: [ "betterSaws", "Americas", ],
                 wantsContent: true,
                 content: {
                     title: "Asia",
