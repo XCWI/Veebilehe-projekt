@@ -10,7 +10,7 @@ PS! Mängule kõrvale lisasime ka galerii, kus saab tutuvuda mängu looga, ilma,
 
 ## Meie tiim
 <table>
-  <tr><th>Tiimi liige</th><th>Ülesanded</th><th>Sooritus ühe sõna/pildiga</th></tr>
+  <tr><th>Tiimi liige</th><th>Ülesanded</th><th>"Kirjelda enda tööd/rolli tiimis ühe pildiga"</th></tr>
   <tr>
     <td>Pärtel Laurits Lamp</td>
     <td>javascript, algse idee autor ja aredaja, repo eest vastutaja, sh README</td>
