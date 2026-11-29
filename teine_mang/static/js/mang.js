@@ -92,6 +92,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [  ],
+                wantsContent: true,
                 content: { title: "Europe", text: "Add your Europe story here.", image: "../static/js/story_pildid/europe.png", imageAlt: "" },
             },
             Asia: {
@@ -104,6 +105,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
+                wantsContent: true,
                 content: { title: "Asia", text: "Add your Asia story here.", image: "../static/js/story_pildid/asia.png", imageAlt: "" },
             },
             Australia: {
@@ -116,6 +118,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
+                wantsContent: true,
                 content: { title: "Australia", text: "Add your Australia story here.", image: "../static/js/story_pildid/oceania.png", imageAlt: "" },
             },
             Americas: {
@@ -128,6 +131,7 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
+                wantsContent: true,
                 content: { title: "Americas", text: "Add your Americas story here.", image: "../static/js/story_pildid/south_america.png", imageAlt: "" },
             },
             coastalMigration: {
