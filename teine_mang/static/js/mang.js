@@ -76,7 +76,6 @@ class incrementalGame {
                 unlockedUpgrades: [ "betterSaws", "Europe" ],
                 // wantsContent annab teada, et tema content tuleks lisada kuvamise järjekorda
                 wantsContent: true,
-                wantsContent: true,
                 content: {
                     title: "Africa",
                     text: "The first human tribes have emerged in the cradle of Africa. Equipped with rudimentary tools and a spark of ambition, their journey to becoming the undisputed rulers of nature has begun.",
