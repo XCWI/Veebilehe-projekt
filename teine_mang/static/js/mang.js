@@ -79,7 +79,8 @@ class incrementalGame {
                 content: {
                     title: "Africa",
                     text: "The first human tribes have emerged in the cradle of Africa. Equipped with rudimentary tools and a spark of ambition, their journey to becoming the undisputed rulers of nature has begun.",
-                    image: "../static/js/story_pildid/africa.webp", imageAlt: "" 
+                    image: "../static/js/story_pildid/africa.webp",
+                    imageAlt: "" 
                 },
             },
             Europe: {
@@ -93,7 +94,12 @@ class incrementalGame {
                 upgradeCostCategories: {},
                 unlockedUpgrades: [  ],
                 wantsContent: true,
-                content: { title: "Europe", text: "Add your Europe story here.", image: "../static/js/story_pildid/europe.png", imageAlt: "" },
+                content: {
+                    title: "Europe",
+                    text: "Driven by curiosity and hunger, humanity sets foot on a new continent: Europe. As they adapt and evolve, their growing dominance comes at a steep price—the once-abundant wildlife of Africa is beginning to dwindle.",
+                    image: "../static/js/story_pildid/europe.png",
+                    imageAlt: ""
+                },
             },
             Asia: {
                 name: "Asia",
@@ -106,7 +112,12 @@ class incrementalGame {
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
                 wantsContent: true,
-                content: { title: "Asia", text: "Add your Asia story here.", image: "../static/js/story_pildid/asia.png", imageAlt: "" },
+                content: {
+                    title: "Asia",
+                    text: "Asia—a vast, uncharted frontier waiting to be conquered. Humanity's rapid evolution reaches new heights, leaving behind a scarred world: only scattered remnants of forests survive in Africa and Europe, and nearly 90% of their native animal species have been driven to extinction.",
+                    image: "../static/js/story_pildid/asia.png",
+                    imageAlt: ""
+                },
             },
             Australia: {
                 name: "Australia",
@@ -119,7 +130,12 @@ class incrementalGame {
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
                 wantsContent: true,
-                content: { title: "Australia", text: "Add your Australia story here.", image: "../static/js/story_pildid/oceania.png", imageAlt: "" },
+                content: {
+                    title: "Australia",
+                    text: "Crossing treacherous waters, humans finally reach the distant shores of Australia. The migration has been long and unforgiving, and the fragile ecosystems of countless islands along the way have been wiped out forever.",
+                    image: "../static/js/story_pildid/oceania.png",
+                    imageAlt: ""
+                },
             },
             Americas: {
                 name: "Americas",
@@ -132,7 +148,12 @@ class incrementalGame {
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
                 wantsContent: true,
-                content: { title: "Americas", text: "Add your Americas story here.", image: "../static/js/story_pildid/south_america.png", imageAlt: "" },
+                content: {
+                    title: "Americas",
+                    text: "Taking giant leaps forward in technology and ambition, humanity now sets its sights on the final frontier: the Americas. The entire world is within their grasp, yet a critical question remains—what will be left to rule?",
+                    image: "../static/js/story_pildid/south_america.png",
+                    imageAlt: ""
+                },
             },
             coastalMigration: {
                 name: "Coastal Migration", category: "exploration", unlocked: 1, level: 0, maxLevel: 1,
