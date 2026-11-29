@@ -1,10 +1,12 @@
 sawmills:
-1. samill.png https://arthive.com/ru/artists/12626~Fogelera/works/467963~Lesopil'nyj_zavod
-2. alternete_sawmill.png https://www.dreamstime.com/rustic-sawmill-scene-woodcutter-works-amidst-stacked-logs-image-depicts-showing-working-near-pile-large-outside-old-image392921421
+1. sawmill.png https://www.dreamstime.com/rustic-sawmill-scene-woodcutter-works-amidst-stacked-logs-image-depicts-showing-working-near-pile-large-outside-old-image392921421
 
 axes:
 1. axe.png https://dragoart.com/tut/how-to-draw-an-axe-19765
 2. alternete_axe.png
+
+fire
+* https://www.pinterest.com/pin/976718237936313471/
 
 Aafrica:
 * https://www.pinterest.com/pin/968203619914088661/
@@ -20,3 +22,12 @@ North-America
 
 Europe
 * https://www.pinterest.com/pin/1081497298058213113/
+
+Antarcitca
+* https://www.pinterest.com/pin/1081497298058213193/
+
+North-Pole
+* https://www.pinterest.com/pin/1081497298058213207/
+
+Oceania
+* https://www.pinterest.com/pin/839710293070040250/
