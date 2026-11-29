@@ -1,12 +1,23 @@
 // Tuleb synida mang.js upgrade listi pohjal
 const upgradeCategories = {
-    farming: [ "hoeUpgrade" ],
-    buildings: [],
-    wood: [ "betterAxes", "betterSaws" ],
-    mining: [ "pickaxeUpgrade" ],
-    knowledge: [ "school" ],
-    continents: [ "Africa", "Europe", "Asia", "Australia", "Americas" ],
-    nature: [ "fire" ]
+    farming: [ "hoeUpgrade", "seedSelection", "irrigationCanals", "terraceFarming" ],
+    buildings: [ "storagePits", "permanentShelters", "granaries", "villageWorkshops", "sanitation" ],
+    wood: [ "betterAxes", "betterSaws", "sledgesRollers", "timberFrames" ],
+    mining: [ "pickaxeUpgrade", "stoneBlades", "openPitQuarries", "oreSmelting", "improvedFurnaces" ],
+    knowledge: [ "school", "oralTraditions", "seasonalCalendars", "navigationLore", "sharedTechniques", "naturalistRecords", "regionalKnowledge", "huntingGroupUnlock", "travelGroupUnlock", "societyGroupUnlock", "industryGroupUnlock" ],
+    continents: [ "Africa", "Europe", "Asia", "Australia", "Americas", "coastalMigration", "seaCrossings", "beringiaWait", "islandWaypoints" ],
+    nature: [ "fire", "fireKnowledge" ],
+    hunting: [ "spearsAtlatls", "trackingSkills" ],
+    travel: [ "sewnClothing", "hideShelters", "simpleRafts", "oceanBoats", "routeMarkers" ],
+    society: [ "sharedCamps", "regionalExchange", "tradeRoutes" ],
+    industry: [ "waterMills", "coalSteam", "mechanizedFarming", "massProduction" ]
+};
+
+const upgradeCategoryNames = {
+    farming: "Farming", buildings: "Buildings", wood: "Wood production", mining: "Mining",
+    knowledge: "Education / knowledge", nature: "Nature", continents: "Continents",
+    hunting: "Hunting and gathering", travel: "Travel and navigation", society: "Society and trade",
+    industry: "Industry"
 };
 
 let selectedUpgradeCategory = "farming";
@@ -17,15 +28,12 @@ function showUpgradeCategory(category) {
 
     // Accept the old category name while keeping the page tabs aligned to game data.
     if (category === "education") category = "knowledge";
-    if (!upgradeCategories[category]) return;
+    if (!upgradeCategories[category] || !game.unlockedUpgradeCategories.includes(category)) return;
     selectedUpgradeCategory = category;
 
     list.replaceChildren();
 
-    document.querySelectorAll(".category-tabs .tab-btn").forEach((button) => {
-        const isSelected = button.getAttribute("onclick")?.includes(`'${category}'`);
-        button.classList.toggle("active", Boolean(isSelected));
-    });
+    renderUpgradeCategoryTabs();
 
     for (const upgradeId of upgradeCategories[category] || []) {
         let upgrade = game.Upgrades?.[upgradeId];
@@ -73,10 +81,29 @@ function showUpgradeCategory(category) {
             ? `Unlocks: ${unlockedNames.join(", ") || "Nothing"}`
             : `Unlocked: ${unlockedNames.join(", ") || "Nothing"}`;
         }
+        if (upgrade.unlockedCategories?.length) {
+            const categories = upgrade.unlockedCategories.map((name) => upgradeCategoryNames[name] || name);
+            upgradeBonus.textContent = `Unlocks category: ${categories.join(", ")}`;
+        }
         item.append(name, linebreak, cost, linebreak2, upgradeBonus);
         list.append(item);
     }
-    renderUnlockedContent();
+}
+
+function renderUpgradeCategoryTabs() {
+    const nav = document.querySelector(".category-tabs");
+    if (!nav) return;
+    nav.replaceChildren();
+
+    for (const [category, label] of Object.entries(upgradeCategoryNames)) {
+        if (!game.unlockedUpgradeCategories.includes(category)) continue;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `tab-btn${category === selectedUpgradeCategory ? " active" : ""}`;
+        button.textContent = label;
+        button.addEventListener("click", () => showUpgradeCategory(category));
+        nav.append(button);
+    }
 }
 
 function refreshUpgradeAffordability() {

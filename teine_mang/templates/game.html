@@ -7,18 +7,7 @@
     <!-- Ühendab game.css kujundusfaili -->
     <link rel="stylesheet" href="../static/css/game.css">
     <style>
-        .unlocked-content-item {
-            transition: opacity 2.5s ease;
-        }
-
-        .unlocked-content-item.discovery-new {
-            animation: discovery-appear 1s ease both;
-        }
-
-        @keyframes discovery-appear {
-            from { opacity: 0; transform: translateY(-0.5rem); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        
     </style>
 </head>
 <body>
@@ -34,16 +23,8 @@
                     <button id="start_btn" class="btn-start" onclick="startStopGame()">Start Game</button>
                 </div>
             </header>
-            <!-- Kategooriate riba (ainult game_data.txt asjad: Food/Farming ja Buildings) -->
-            <nav class="category-tabs">
-                <button class="tab-btn active" onclick="showUpgradeCategory('farming')">FARMING</button>
-                <button class="tab-btn" onclick="showUpgradeCategory('buildings')">BUILDINGS</button>
-                <button class="tab-btn" onclick="showUpgradeCategory('wood')">Wood production</button>
-                <button class="tab-btn" onclick="showUpgradeCategory('mining')">Mining</button>
-                <button class="tab-btn" onclick="showUpgradeCategory('knowledge')">Education / knowledge</button>
-                <button class="tab-btn" onclick="showUpgradeCategory('nature')">Nature</button>
-                <button class="tab-btn" onclick="showUpgradeCategory('continents')">Continents</button>
-            </nav>
+            <!-- Tabs are generated from unlocked upgrade groups. -->
+            <nav class="category-tabs" aria-label="Upgrade categories"></nav>
 
             <!-- Keskmine ala: Uuenduste kastid -->
             <main class="upgrades-workspace">

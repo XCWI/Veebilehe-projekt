@@ -17,11 +17,15 @@ function upgradeFunction(upgradeId) {
             game[rateKey] += bonus;
         }
     }
+    const levelBefore = upgrade.level;
     upgrade.level += 1;
-    if (upgrade.content) upgrade.contentRevealed = true;
+    addUpgradeStoryLog(upgrade, levelBefore);
+    if (upgrade.wantsContent === true) {
+        upgrade.contentRevealed = true;
+        queueUpgradeContent(upgradeId);
+    }
 
     renderStats();
-    renderUnlockedContent();
     if (typeof showUpgradeCategory === "function") {
         showUpgradeCategory(selectedUpgradeCategory || "farming");
     }
@@ -44,19 +48,38 @@ function upgradeUnlockFunction(upgradeId) {
         if (game.Upgrades[unlockedId]) game.Upgrades[unlockedId].unlocked = 1;
         else if (game.unlockingUpgrades[unlockedId]) game.unlockingUpgrades[unlockedId].unlocked = 1;
     }
+    for (const category of upgrade.unlockedCategories || []) {
+        if (!game.unlockedUpgradeCategories.includes(category)) {
+            game.unlockedUpgradeCategories.push(category);
+        }
+    }
+    const levelBefore = upgrade.level;
     upgrade.level += 1;
+    addUpgradeStoryLog(upgrade, levelBefore);
     if (upgrade.category?.toLowerCase() === "continent") {
         if (!game.discoveredContinents.includes(upgrade.name)) {
             game.discoveredContinents.push(upgrade.name);
         }
         renderDiscoveredContinents();
     }
-    if (upgrade.content) upgrade.contentRevealed = true;
+    if (upgrade.wantsContent === true) {
+        upgrade.contentRevealed = true;
+        queueUpgradeContent(upgradeId);
+    }
 
     renderStats();
-    renderUnlockedContent();
     if (typeof showUpgradeCategory === "function") {
         showUpgradeCategory(selectedUpgradeCategory || "farming");
     }
     return true;
+}
+
+function addUpgradeStoryLog(upgrade, levelBefore) {
+    const field = document.getElementById("story-log");
+    if (!field) return;
+
+    const entry = document.createElement("p");
+    entry.className = "story-entry";
+    entry.textContent = ` › ${upgrade.name} lvl ${levelBefore} -> lvl ${upgrade.level < upgrade.maxLevel ? upgrade.level : "Max"}`;
+    field.prepend(entry);
 }
