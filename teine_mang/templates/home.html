@@ -1,20 +1,91 @@
 <!DOCTYPE html>
-<html lang="et">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inimkonna Tõus | Pealeht</title>
+    <title>Rise of Humanity | Home</title>
     <link rel="stylesheet" href="../static/css/home.css">
 </head>
 <body>
-    <div class="home-container">
-        <h1 class="home-title">Inimkonna Tõus</h1>
-        <p class="home-description">
-            Inkrementaalne simulaator inimkonna tekkest, ressursside tarbimisest ja uute mandrite asustamisest.
-        </p>
-        <a href="game.html" class="btn-start">
-            Sisene Mängu →
-        </a>
-    </div>
+    <!-- Top navigation bar -->
+    <header class="navbar">
+        <a href="home.html" class="nav-brand">RISE OF HUMANITY</a>
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link active">Home</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="game.html" class="nav-btn">Play Game →</a>
+        </nav>
+    </header>
+
+    <!-- Hero section -->
+    <section class="hero-section">
+        <div class="home-container">
+            <h1 class="home-title">Rise of Humanity</h1>
+            <p class="home-description">
+                An incremental simulator about the dawn of humanity, resource management, and the ecological cost of global expansion.
+            </p>
+            <div class="hero-actions">
+                <a href="game.html" class="btn-start">Enter Game →</a>
+                <a href="gallery.html" class="btn-secondary">Explore Gallery</a>
+            </div>
+        </div>
+        <a href="#about" class="scroll-hint">↓ Scroll down to learn more ↓</a>
+    </section>
+
+    <!-- Scrollable content sections -->
+    <main id="about" class="content-wrapper">
+        
+        <!-- Core Mechanics -->
+        <section class="info-section">
+            <h2 class="section-title">CORE MECHANICS</h2>
+            <div class="features-grid">
+                <article class="feature-card">
+                    <h3>Resource Management</h3>
+                    <p>Gather food, wood, stone, iron, and knowledge to sustain a growing population from early hunter-gatherers to modern civilization.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Technological Leaps</h3>
+                    <p>Unlock fire, stone tools, farming, and education to multiply production rates and push humanity forward.</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Global Discovery</h3>
+                    <p>Expand out of Africa across Eurasia, Sahul, the Americas, and isolated islands, each with unique challenges.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Historical Timeline Preview (based on story.md) -->
+        <section class="info-section">
+            <h2 class="section-title">STAGES OF EXPANSION</h2>
+            <div class="timeline-list">
+                <div class="timeline-item">
+                    <span class="timeline-era">01. OUT OF AFRICA</span>
+                    <p>Humanity takes its first steps, mastering fire and stone tools while spreading across Eurasia.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-era">02. ACROSS THE SEA &amp; THE STEPPE</span>
+                    <p>Boats carry settlers to Sahul and hunters brave the Mammoth Steppe, leaving quiet marks on local megafauna.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-era">03. FIRST FARMS &amp; EMPIRES</span>
+                    <p>Agriculture, trade routes, and the industrial surge reshape continents, forests, and biodiversity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Call to Action -->
+        <section class="cta-section">
+            <h2>Ready to shape history?</h2>
+            <p>View visual records of eras and species in the gallery, or jump straight into the simulation.</p>
+            <div class="hero-actions">
+                <a href="game.html" class="btn-start">Start Simulation →</a>
+                <a href="gallery.html" class="btn-secondary">Open Gallery</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Rise of Humanity — Incremental Strategy &amp; Ecology Simulator</p>
+    </footer>
 </body>
 </html>

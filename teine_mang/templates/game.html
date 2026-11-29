@@ -4,34 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rise of Humanity | Game</title>
-    <!-- Ühendab game.css kujundusfaili -->
     <link rel="stylesheet" href="../static/css/game.css">
-    <style>
-        
-    </style>
 </head>
 <body>
     <div class="game-layout">
         
-        <!-- VASAK POOL: Päis, kategooriad, kastid ja alumine story-logi -->
+        <!-- LEFT SIDE: Header, category tabs, upgrades, and bottom story log -->
         <div class="main-area">
             
-            <!-- Ülemine riba -->
+            <!-- Top bar -->
             <header class="top-bar">
-                <a href="home.html" class="back-link">← Back to Home</a>
+                <div class="nav-group">
+                    <a href="home.html" class="back-link">← Back to Home</a>
+                    <span class="nav-divider">|</span>
+                    <a href="gallery.html" class="back-link">Gallery</a>
+                </div>
                 <div class="quick-actions">
                     <button id="start_btn" class="btn-start" onclick="startStopGame()">Start Game</button>
                 </div>
             </header>
-            <!-- Tabs are generated from unlocked upgrade groups. -->
-            <nav class="category-tabs" aria-label="Upgrade categories"></nav>
 
-            <!-- Keskmine ala: Uuenduste kastid -->
+            <!-- Category navigation tabs (rendered dynamically by game_upgade_list_logic_2.js) -->
+            <nav class="category-tabs">
+                <button class="tab-btn active" onclick="showUpgradeCategory('farming')">Farming</button>
+                <button class="tab-btn" onclick="showUpgradeCategory('buildings')">Buildings</button>
+                <button class="tab-btn" onclick="showUpgradeCategory('wood')">Wood production</button>
+                <button class="tab-btn" onclick="showUpgradeCategory('mining')">Mining</button>
+                <button class="tab-btn" onclick="showUpgradeCategory('knowledge')">Education / knowledge</button>
+                <button class="tab-btn" onclick="showUpgradeCategory('nature')">Nature</button>
+                <button class="tab-btn" onclick="showUpgradeCategory('continents')">Continents</button>
+            </nav>
+
+            <!-- Center workspace: Upgrade cards -->
             <main class="upgrades-workspace">
                 <div id="upgrades-grid" class="upgrades-grid"></div>
             </main>
 
-            <!-- Alumine kast: Story & Log -->
+            <!-- Bottom panel: Story, Discoveries & Log -->
             <section class="story-box">
                 <h3 class="story-title">STORY &amp; LOG</h3>
                 <div id="story-log" class="story-log">
@@ -40,7 +49,7 @@
             </section>
         </div>
 
-        <!-- PAREM POOL: STATS (täpselt game_data.txt väljad) -->
+        <!-- RIGHT SIDEBAR: STATS -->
         <aside class="right-sidebar">
             <section class="stats-box">
                 <h2 class="panel-title">STATS</h2>
@@ -49,25 +58,24 @@
                     <tr><td class="stat-label">Population Cap</td><td class="stat-value" id="populationCap">0</td></tr>
                     <tr><td class="stat-label">Growth Rate</td><td class="stat-value" id="growthRate">0</td></tr>
                     <tr><td class="stat-label">Food</td><td class="stat-value" id="food">0</td></tr>
-                    <tr><td class="stat-label">stone</td><td class="stat-value" id="stone">0</td></tr>
-                    <tr><td class="stat-label">wood</td><td class="stat-value" id="wood">0</td></tr>
-                    <tr><td class="stat-label">iron</td><td class="stat-value" id="iron">0</td></tr>
+                    <tr><td class="stat-label">Stone</td><td class="stat-value" id="stone">0</td></tr>
+                    <tr><td class="stat-label">Wood</td><td class="stat-value" id="wood">0</td></tr>
+                    <tr><td class="stat-label">Iron</td><td class="stat-value" id="iron">0</td></tr>
                     <tr><td class="stat-label">Knowledge</td><td class="stat-value" id="knowledge">0</td></tr>
-
                 </table>
 
                 <div class="continent-info">
                     <div><strong>Discovered Continents:</strong> <span id="discoveredContinents">None</span></div>
                 </div>
             </section>
-
-        </main>
+        </aside>
 
     </div>
-    <script src="../static/js/upgrade_functions.js"></script>
+
     <script src="../static/js/helper_functions.js"></script>
     <script src="../static/js/mang.js"></script>
     <script src="../static/js/game_unlock_list_logic.js"></script>
+    <script src="../static/js/upgrade_functions.js"></script>
     <script src="../static/js/game_upgade_list_logic.js"></script>
 </body>
 </html>
