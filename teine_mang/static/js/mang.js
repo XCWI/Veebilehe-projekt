@@ -61,7 +61,7 @@ class incrementalGame {
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws", "Europe", "coastalMigration", "regionalKnowledge" ],
                 wantsContent: true,
-                content: { title: "Africa", text: "Add your Africa story here.", image: "", imageAlt: "" },
+                content: { title: "Africa", text: "Add your Africa story here.", image: "../static/js/story_pildid/africa.png", imageAlt: "Pilti pole" },
             },
             Europe: {
                 name: "Europe",
@@ -74,7 +74,7 @@ class incrementalGame {
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "Asia" ],
                 wantsContent: true,
-                content: { title: "Europe", text: "Add your Europe story here.", image: "", imageAlt: "" },
+                content: { title: "Europe", text: "Add your Europe story here.", image: "../static/js/europe.png", imageAlt: "" },
             },
             Asia: {
                 name: "Asia",

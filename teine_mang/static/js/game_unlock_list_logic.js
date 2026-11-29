@@ -34,12 +34,13 @@ function renderUnlockedContent(upgradeId) {
 
     const panel = document.getElementById("unlocked-content");
     const entries = document.getElementById("unlocked-content-list");
-    if (!panel || !entries || typeof game === "undefined") return;
+    const field = document.getElementById("story-log");
+    if (!field || typeof game === "undefined") return;
 
     const item = game.unlockingUpgrades?.[upgradeId] || game.Upgrades?.[upgradeId];
-    if (item?.wantsContent !== true || !item.content || !item.contentRevealed) return;
+    if (item?.wantsContent !== true || !item.content) return;
 
-    for (const oldEntry of entries.children) {
+    for (const oldEntry of field.children) {
         const currentOpacity = Number(oldEntry.style.opacity || 1);
         oldEntry.style.opacity = String(Math.max(0.18, currentOpacity * 0.72));
     }
@@ -65,7 +66,7 @@ function renderUnlockedContent(upgradeId) {
         article.append(text);
     }
 
-    entries.prepend(article);
+    field.prepend(article);
     renderedDiscoveryIds.add(upgradeId);
-    panel.hidden = false;
+    if (panel) panel.hidden = false;
 }
