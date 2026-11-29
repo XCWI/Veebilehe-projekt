@@ -14,7 +14,7 @@ PS! Mängule kõrvale lisasime ka galerii, kus saab tutuvuda mängu looga, ilma,
   <tr>
     <td>Pärtel Laurits Lamp</td>
     <td>javascript, algse idee autor ja aredaja, repo eest vastutaja, sh README</td>
-    <td><img width="333" height="389" alt="image" src="https://github.com/user-attachments/assets/c9dc8198-1d53-4ed2-93d6-662f7875eb11" /></td>
+    <td><img width="405" height="315" alt="image" src="https://github.com/user-attachments/assets/ca6f1dde-818a-4960-8031-af7ef5cad48b" /></td>
   </tr>
   <tr>
     <td>Taavi Vaino</td>
@@ -24,6 +24,6 @@ PS! Mängule kõrvale lisasime ka galerii, kus saab tutuvuda mängu looga, ilma,
   <tr>
     <td>Artturi Reinio</td>
     <td>HTML js CSS</td>
-    <td></td>
+    <td><img width="301" height="331" alt="image" src="https://github.com/user-attachments/assets/388b971b-c2bd-425a-8815-2f7b70ec2b62" /></td>
   </tr>
 </table>
