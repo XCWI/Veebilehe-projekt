@@ -27,7 +27,7 @@ class incrementalGame {
         
         // erinevad statid ja nende juurde tulemise rate
         this.population = 9905.0; // Algne populatsioon
-        this.growthRate =  0.1; // Kasvu määr (1%)
+        this.growthRate =  0.1; // Kasvu määr (10%)
         this.populationCap = 1000000; // Maksimaale populatsioon
     
         this.wood = 2;
@@ -36,7 +36,7 @@ class incrementalGame {
         this.knowledge = 0;
         this.knowledgeRate = 1;
         
-        this.food = 0;
+        this.food = 60;
         this.foodRate = 1;
 
         this.stone = 0;
@@ -366,6 +366,16 @@ class incrementalGame {
         });
     }
 
+    consumeFood() {
+        const foodPerPersonPerSecond = 0.006 / 60;
+        const requiredFood = this.population * foodPerPersonPerSecond;
+        const consumedFood = Math.min(this.food, requiredFood);
+        const foodShortfall = requiredFood - consumedFood;
+
+        this.food -= consumedFood;
+        this.population = Math.max(0, this.population - foodShortfall / foodPerPersonPerSecond);
+    }
+
     gameTick() {   
         this.tickCount += 1;
         // Arvutab uue populatsiooni ja kontrollib, kas populatsioon on ületanud limiidi
@@ -374,6 +384,7 @@ class incrementalGame {
         this.wood += this.woodRate;
         this.knowledge += this.knowledgeRate;
         this.food += this.foodRate;
+        this.consumeFood();
         this.stone += this.stoneRate;
         this.iron += this.ironRate;
 
