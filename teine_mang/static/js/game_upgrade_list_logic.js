@@ -24,7 +24,7 @@ const upgradeCategoryNames = {
 };
 
 // hetkel valitud kategooria
-let selectedUpgradeCategory = "farming";
+let selectedUpgradeCategory = "continents";
 
 
 function showUpgradeCategory(category) {
@@ -121,7 +121,7 @@ function showUpgradeCategory(category) {
         // lisab kõik loodud elemendid nupu alla
         item.append(name, linebreak, cost, linebreak2, upgradeBonus);
 
-        if (upgrade.category?.toLowerCase() === "continent" && !item.disabled) {
+        if (upgrade.category?.toLowerCase() === "continent" && upgradeId !== "Africa" && !item.disabled) {
             const requirement = document.createElement("span");
             requirement.className = "population-requirement";
             item.append(document.createElement("br"), requirement);
@@ -159,9 +159,11 @@ function renderUpgradeCategoryTabs() {
 }
 
 function refreshUpgradeAffordability() {
+    // Arvutab elanikkonna osakaalu ning kontrollib, kas mandri avamise lävend on täidetud.
     const populationPercent = (game.population / game.populationCap) * 100;
     const meetsPopulationRequirement = game.population >= game.populationCap * 0.7;
 
+    // Uuendab nähtavate täiustuste saadavust pärast ressursi või elanikkonna muutumist.
     document.querySelectorAll(".upgrade-item[data-upgrade-id]").forEach((item) => {
         const upgradeId = item.dataset.upgradeId;
         const upgrade = game.Upgrades?.[upgradeId] || game.unlockingUpgrades?.[upgradeId];
@@ -172,6 +174,7 @@ function refreshUpgradeAffordability() {
                 `Population required: 70% of cap (current: ${Math.floor(populationPercent)}%)`;
         }
 
+        // Täiustuse saab osta ainult siis, kui see pole maksimumtasemel ja tingimused on täidetud.
         const canUpgrade = upgrade &&
             upgrade.level < upgrade.maxLevel &&
             isEnoughResource(getUpgradeCosts(upgrade)) &&
@@ -182,5 +185,5 @@ function refreshUpgradeAffordability() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    showUpgradeCategory("farming");
+    showUpgradeCategory("continents");
 });

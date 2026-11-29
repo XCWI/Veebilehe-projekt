@@ -29,8 +29,10 @@ function upgradeFunction(upgradeId) {
     const levelBefore = upgrade.level;
     // lisab levelile ühe juurde
     upgrade.level += 1;
+    applyUpgradeUnlocks(upgrade);
     // lisab kirje story-log kasti
     addUpgradeStoryLog(upgrade, levelBefore);
+    refreshUpgradeLevelDisplay();
     // vaatab kas upgrade tahab enda sisu kuvada
     if (upgrade.wantsContent === true) {
         // vaadata game_unlock_list_logic.js
@@ -39,11 +41,6 @@ function upgradeFunction(upgradeId) {
 
     // vaadata mang.js
     renderStats();
-    // kontrollib kas eksisteerib funktsioon nimega showUpgradeCategory
-    if (typeof showUpgradeCategory === "function") {
-        // vaadata game_upgrade_list_logic.js
-        showUpgradeCategory(selectedUpgradeCategory || "farming");
-    }
     return true;
 }
 
@@ -55,6 +52,7 @@ function upgradeUnlockFunction(upgradeId) {
     // vaatab, kas 70% populatsiooni limiidist on saadud
     if (
     upgrade.category?.toLowerCase() === "continent" &&
+    upgradeId !== "Africa" &&
     game.population < game.populationCap * 0.7
     ) {
     return false;
@@ -67,21 +65,11 @@ function upgradeUnlockFunction(upgradeId) {
         game[resource] -= cost;
     }
 
-    // avab kõik upgraded unlockedUpgrades ehk seab unlocked 1-ks
-    for (const unlockedId of upgrade.unlockedUpgrades) {
-        if (game.Upgrades[unlockedId]) game.Upgrades[unlockedId].unlocked = 1;
-        else if (game.unlockingUpgrades[unlockedId]) game.unlockingUpgrades[unlockedId].unlocked = 1; // vaatab kas antud upgrade on hoopis unlockingUpgrades
-    }
-    // avab ka antud kategooriad
-    for (const category of upgrade.unlockedCategories || []) {
-        if (!game.unlockedUpgradeCategories.includes(category)) {
-            game.unlockedUpgradeCategories.push(category); // lisab antud kategooria avatud kategooriate listi
-        }
-    }
-
     const levelBefore = upgrade.level;
     upgrade.level += 1;
+    applyUpgradeUnlocks(upgrade);
     addUpgradeStoryLog(upgrade, levelBefore);
+    refreshUpgradeLevelDisplay();
     if (upgrade.category?.toLowerCase() === "continent") {
         if (!game.discoveredContinents.includes(upgrade.name)) {
             game.discoveredContinents.push(upgrade.name);
@@ -94,10 +82,26 @@ function upgradeUnlockFunction(upgradeId) {
     }
 
     renderStats();
-    if (typeof showUpgradeCategory === "function") {
-        showUpgradeCategory(selectedUpgradeCategory || "farming"); // vaikeseade on põllumajandus kategoorial
-    }
     return true;
+}
+
+function applyUpgradeUnlocks(upgrade) {
+    // Avab upgrade loendis määratud järgmised upgrade-d.
+    for (const unlockedId of upgrade.unlockedUpgrades || []) {
+        if (game.Upgrades[unlockedId]) game.Upgrades[unlockedId].unlocked = 1;
+        else if (game.unlockingUpgrades[unlockedId]) game.unlockingUpgrades[unlockedId].unlocked = 1;
+    }
+    // Lisab uued kategooriad vahelehtede loendisse ainult üks kord.
+    for (const category of upgrade.unlockedCategories || []) {
+        if (!game.unlockedUpgradeCategories.includes(category)) game.unlockedUpgradeCategories.push(category);
+    }
+}
+
+function refreshUpgradeLevelDisplay() {
+    // Joonistab valitud kategooria uuesti, et tase ja äsja avatud täiustused kohe nähtavaks teha.
+    if (typeof showUpgradeCategory === "function") {
+        showUpgradeCategory(selectedUpgradeCategory || "farming");
+    }
 }
 
 function addUpgradeStoryLog(upgrade, levelBefore) {

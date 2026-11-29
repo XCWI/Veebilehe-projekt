@@ -6,7 +6,7 @@ function createRateUpgrade(name, category, initialCost, costResources, productio
     return {
         name,
         category,
-        unlocked: 1,
+        unlocked: 0,
         level: 0,
         maxLevel: 3,
         initialCost,
@@ -49,7 +49,7 @@ class incrementalGame {
         this.discoveredContinents = [];
 
         // erinevad upgrade kategooriad
-        this.unlockedUpgradeCategories = ["farming", "buildings", "wood", "mining", "knowledge", "nature", "continents"];
+        this.unlockedUpgradeCategories = ["continents"];
         
         // mängu ticki lugeja
         this.tickCount = 0;
@@ -59,7 +59,8 @@ class incrementalGame {
         this.contentQueueOrder = 0;
 
         // upgrade list, mis ei lisa ratele midagi juurde, kuid mis avavad teisi upgrade
-        this.unlockingUpgrades = {
+        this.unlockingUpgrades = {};
+        Object.assign(this.unlockingUpgrades, {
             Africa: {
                 name: "Africa",
                 category: "continent",
@@ -231,10 +232,11 @@ class incrementalGame {
                     text: "New sources of power multiply production and increase demand for materials. A growing demand for resources forces humans to dig deeper into existing mines and carve out countless new ones—tearing up the land and destroying vital animal habitats in the process."
                 }
             },
-        };
+        });
 
 
-        this.Upgrades = {
+        this.Upgrades = {};
+        Object.assign(this.Upgrades, {
             hoeUpgrade: {
                 name: "Improved hoe",
                 category: "farming",
@@ -315,7 +317,7 @@ class incrementalGame {
                 upgradeCostCategories: { wood: 1.2 , stone: 2, knowledge: 2},
                 wantsContent: false
             }
-        };
+        });
 
         // Lisatakse veel upgrade kasutades createRateUpgrade funktsiooni.
         Object.assign(this.Upgrades, {
@@ -364,9 +366,53 @@ class incrementalGame {
             mechanizedFarming: createRateUpgrade("Mechanized Farming", "industry", 30, { iron: 2, knowledge: 2 }, { food: 5 }),
             massProduction: createRateUpgrade("Mass Production", "industry", 34, { iron: 2, knowledge: 2 }, { wood: 3, iron: 3 })
         });
+        // Edenemisreeglid määravad, millised täiustused ja kategooriad iga ost avab.
+        const progression = {
+            Africa: { upgrades: ["fire", "huntingGroupUnlock"], categories: ["nature", "knowledge"] },
+            fire: { upgrades: ["fireKnowledge"] },
+            fireKnowledge: { upgrades: ["betterAxes", "pickaxeUpgrade"], categories: ["wood", "mining"] },
+            huntingGroupUnlock: { upgrades: ["spearsAtlatls", "trackingSkills"], categories: ["hunting"] },
+            trackingSkills: { upgrades: ["travelGroupUnlock"] },
+            travelGroupUnlock: { upgrades: ["sewnClothing", "hideShelters", "simpleRafts", "routeMarkers", "coastalMigration", "navigationLore", "societyGroupUnlock"], categories: ["travel"] },
+            coastalMigration: { upgrades: ["Europe"] },
+            Europe: { upgrades: ["regionalKnowledge", "school", "storagePits", "stoneBlades"], categories: ["buildings"] },
+            regionalKnowledge: { upgrades: ["Asia"] },
+            Asia: { upgrades: ["beringiaWait"] },
+            simpleRafts: { upgrades: ["seaCrossings"] },
+            seaCrossings: { upgrades: ["Australia", "islandWaypoints"] },
+            beringiaWait: { upgrades: ["Americas"] },
+            societyGroupUnlock: { upgrades: ["sharedCamps"], categories: ["society"] },
+            tradeRoutes: { upgrades: ["industryGroupUnlock"] },
+            industryGroupUnlock: { upgrades: ["waterMills", "coalSteam", "mechanizedFarming", "massProduction"], categories: ["industry"] },
+            betterAxes: { upgrades: ["betterSaws", "sledgesRollers", "oralTraditions"] },
+            hoeUpgrade: { upgrades: ["seedSelection", "storagePits"] },
+            seedSelection: { upgrades: ["irrigationCanals", "permanentShelters"] },
+            irrigationCanals: { upgrades: ["terraceFarming", "granaries"] },
+            pickaxeUpgrade: { upgrades: ["openPitQuarries"] },
+            stoneBlades: { upgrades: ["oreSmelting"] },
+            oreSmelting: { upgrades: ["improvedFurnaces"] },
+            oralTraditions: { upgrades: ["seasonalCalendars", "sharedTechniques"] },
+            navigationLore: { upgrades: ["naturalistRecords", "oceanBoats"] },
+            sharedCamps: { upgrades: ["permanentShelters", "regionalExchange", "hoeUpgrade"], categories: ["farming"] },
+            regionalExchange: { upgrades: ["tradeRoutes", "villageWorkshops"] },
+            villageWorkshops: { upgrades: ["timberFrames", "sanitation"] },
+            oceanBoats: { upgrades: ["seaCrossings"] },
+            Americas: { upgrades: ["betterSaws"] }
+        };
+        for (const upgrades of [this.Upgrades, this.unlockingUpgrades]) {
+            for (const upgrade of Object.values(upgrades)) upgrade.unlocked = 0;
+        }
+        this.unlockingUpgrades.Africa.unlocked = 1;
+        for (const [upgradeId, unlocks] of Object.entries(progression)) {
+            const upgrade = this.Upgrades[upgradeId] || this.unlockingUpgrades[upgradeId];
+            if (!upgrade) continue;
+            upgrade.unlockedUpgrades = unlocks.upgrades || [];
+            upgrade.unlockedCategories = unlocks.categories || [];
+        }
     }
 
     consumeFood() {
+        // Arvutab elanikkonna toiduvajaduse ning vähendab puudujäägi korral rahvaarvu.
         const foodPerPersonPerSecond = 0.0005 / 60;
         const requiredFood = this.population * foodPerPersonPerSecond;
         const consumedFood = Math.min(this.food, requiredFood);
@@ -377,6 +423,7 @@ class incrementalGame {
     }
 
     gameTick() {   
+        // Uuendab mängu ühe sekundi jooksul kogunenud ressursid ja elanikkonna.
         this.tickCount += 1;
         // Arvutab uue populatsiooni ja kontrollib, kas populatsioon on ületanud limiidi
         this.population = Math.min(this.population * (1 + this.growthRate), this.populationCap);
