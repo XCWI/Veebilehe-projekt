@@ -79,7 +79,7 @@ class incrementalGame {
                 content: {
                     title: "Africa",
                     text: "The first human tribes have emerged in the cradle of Africa. Equipped with rudimentary tools and a spark of ambition, their journey to becoming the undisputed rulers of nature has begun.",
-                    image: "../static/js/story_pildid/africa.webp",
+                    image: "../static/js/story_pildid/africa.png",
                     imageAlt: "" 
                 },
             },
