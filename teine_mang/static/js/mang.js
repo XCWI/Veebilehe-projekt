@@ -160,21 +160,21 @@ class incrementalGame {
                 initialCost: 8, costPerLevel: 1, upgradeCostCategories: { food: 1, knowledge: 1 },
                 unlockedUpgrades: ["seaCrossings"],
                 wantsContent: true,
-                content: { title: "Coastal Migration", text: "Following the coast opens new routes and reveals unfamiliar habitats." }
+                content: { title: "Coastal Migration", text: "Following the coast opens new routes and reveals unfamiliar habitats—yet the sudden human presence disrupts delicate shorelines and puts coastal species under pressure." }
             },
             seaCrossings: {
                 name: "Sea Crossings", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
                 initialCost: 14, costPerLevel: 1, upgradeCostCategories: { wood: 1, food: 1, knowledge: 1 },
                 unlockedUpgrades: ["Australia", "islandWaypoints"],
                 wantsContent: true,
-                content: { title: "Sea Crossings", text: "Boats carry people across the sea to Sahul and nearby islands." }
+                content: { title: "Sea Crossings", text: "Boats carry people across the sea to Sahul and nearby islands. The arrival of humans on islands and their gradual settlement puts the local ecology under heavy strain, as isolated species have nowhere left to flee." }
             },
             beringiaWait: {
                 name: "Beringia Waiting Period", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
                 initialCost: 16, costPerLevel: 1, upgradeCostCategories: { food: 1, knowledge: 1 },
                 unlockedUpgrades: ["Americas"],
                 wantsContent: true,
-                content: { title: "Beringia", text: "The community pauses to prepare supplies and learn the region before continuing south." }
+                content: { title: "Beringia", text: "The community pauses to prepare supplies and learn the region before continuing south. Preparing for the push south puts the local ecosystem under mounting strain, as resources are gathered at an unsustainable pace." }
             },
             islandWaypoints: {
                 name: "Island Waypoints", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
@@ -202,7 +202,7 @@ class incrementalGame {
                 unlockedUpgrades: ["spearsAtlatls", "trackingSkills", "travelGroupUnlock"],
                 unlockedCategories: ["hunting"],
                 wantsContent: true,
-                content: { title: "Hunting and Gathering", text: "New techniques improve food gathering and let communities respond to changing wildlife." }
+                content: { title: "Hunting and Gathering", text: "New techniques improve food gathering and lets communities respond to changing wildlife." }
             },
             travelGroupUnlock: {
                 name: "Travel and Navigation", category: "category", unlocked: 0, level: 0, maxLevel: 1,
@@ -210,7 +210,7 @@ class incrementalGame {
                 unlockedUpgrades: ["sewnClothing", "hideShelters", "simpleRafts", "oceanBoats", "routeMarkers", "societyGroupUnlock"],
                 unlockedCategories: ["travel"],
                 wantsContent: true,
-                content: { title: "Travel and Navigation", text: "Clothing, shelters, and boats open routes into new climates and across the sea." }
+                content: { title: "Travel and Navigation", text: "Clothing, shelters, and boats open routes into new climates and across the sea This capability leaving no corner of the natural world untouched by human expansion.." }
             },
             societyGroupUnlock: {
                 name: "Society and Trade", category: "category", unlocked: 0, level: 0, maxLevel: 1,
@@ -218,7 +218,7 @@ class incrementalGame {
                 unlockedUpgrades: ["sharedCamps", "regionalExchange", "tradeRoutes", "industryGroupUnlock"],
                 unlockedCategories: ["society"],
                 wantsContent: true,
-                content: { title: "Society and Trade", text: "Larger communities share knowledge, tools, and resources across regions." }
+                content: { title: "Society and Trade", text: "Larger communities share knowledge, tools, and resources across regions—accelerating human expansion while stretching local ecosystems even thinner." }
             },
             industryGroupUnlock: {
                 name: "Industry", category: "category", unlocked: 0, level: 0, maxLevel: 1,
@@ -226,7 +226,10 @@ class incrementalGame {
                 unlockedUpgrades: ["waterMills", "coalSteam", "mechanizedFarming", "massProduction"],
                 unlockedCategories: ["industry"],
                 wantsContent: true,
-                content: { title: "Industry", text: "New sources of power multiply production and increase demand for materials." }
+                content: {
+                    title: "Industry",
+                    text: "New sources of power multiply production and increase demand for materials. A growing demand for resources forces humans to dig deeper into existing mines and carve out countless new ones—tearing up the land and destroying vital animal habitats in the process."
+                }
             },
         };
 
@@ -291,7 +294,12 @@ class incrementalGame {
                 bonusPerLevel: 1.2,
                 upgradeCostCategories: { wood: 1.2 , iron: 2, knowledge: 4},
                 wantsContent: true,
-                content: { title: "Better saws", text: "Add your saws discovery here.", image: "../static/js/story_pildid/sawmill.png", imageAlt: "" }
+                content: {
+                    title: "Better saws",
+                    text: "With a better saw, humans can cut and process timber faster and more efficiently than ever before. Yet faster deforestation puts the homes of countless animals under heavy pressure, shrinking their shelter bit by bit.",
+                    image: "../static/js/story_pildid/sawmill.png",
+                    imageAlt: ""
+                }
             },
             school: {
                 name: "School",
