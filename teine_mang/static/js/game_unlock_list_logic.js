@@ -66,6 +66,7 @@ function renderUnlockedContent(upgradeId) {
     }
 
     field.prepend(article);
+    field.scrollTop = 0;
     renderedDiscoveryIds.add(upgradeId);
     if (panel) panel.hidden = false;
 }
