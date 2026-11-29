@@ -19,7 +19,7 @@ PS! Mängule kõrvale lisasime ka galerii, kus saab tutuvuda mängu looga, ilma,
   <tr>
     <td>Taavi Vaino</td>
     <td>javascripti funktsioonid ja mängu loo arendamisega</td>
-    <td></td>
+    <td><img width="360" height="431" alt="image" src="https://github.com/user-attachments/assets/7c411ac5-b1ed-47f9-8a8f-6acfaabac996" /></td>
   </tr>
   <tr>
     <td>Artturi Reinio</td>
