@@ -60,7 +60,12 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws", "Europe" ],
-                content: { title: "Africa", text: "Add your Africa story here.", image: "../static/js/story_pildid/africa.png", imageAlt: "" },
+                wantsContent: true,
+                content: {
+                    title: "Africa",
+                    text: "The first human tribes have emerged in the cradle of Africa. Equipped with rudimentary tools and a spark of ambition, their journey to becoming the undisputed rulers of nature has begun.",
+                    image: "../static/js/story_pildid/africa.webp", imageAlt: "" 
+                },
             },
             Europe: {
                 name: "Europe",
@@ -71,8 +76,13 @@ class incrementalGame {
                 initialCost: 0,
                 costPerLevel: 1,
                 upgradeCostCategories: {},
-                unlockedUpgrades: [  ],
-                content: { title: "Europe", text: "Add your Europe story here.", image: "../static/js/story_pildid/europe.png", imageAlt: "" },
+                unlockedUpgrades: ["betterSaws", "Asia"],
+                wantsContent: true,
+                content: {
+                    title: "Europe",
+                    text: "Driven by curiosity and hunger, humanity sets foot on a new continent: Europe. As they adapt and evolve, their growing dominance comes at a steep price—the once-abundant wildlife of Africa is beginning to dwindle.",
+                    image: "../static/js/story_pildid/europe.png", imageAlt: "" 
+                },
             },
             Asia: {
                 name: "Asia",
@@ -83,8 +93,13 @@ class incrementalGame {
                 initialCost: 0,
                 costPerLevel: 1,
                 upgradeCostCategories: {},
-                unlockedUpgrades: [ "betterSaws" ],
-                content: { title: "Asia", text: "Add your Asia story here.", image: "../static/js/story_pildid/asia.png", imageAlt: "" },
+                unlockedUpgrades: [ "betterSaws", "beringiaWait"],
+                wantsContent: true,
+                content: {
+                    title: "Asia",
+                    text: "Asia—a vast, uncharted frontier waiting to be conquered. Humanity's rapid evolution reaches new heights, leaving behind a scarred world: only scattered remnants of forests survive in Africa and Europe, and nearly 90% of their native animal species have been driven to extinction.",
+                    image: "../static/js/story_pildid/asia.png", imageAlt: ""
+                },
             },
             Australia: {
                 name: "Australia",
@@ -96,7 +111,12 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
-                content: { title: "Australia", text: "Add your Australia story here.", image: "../static/js/story_pildid/oceania.png", imageAlt: "" },
+                wantsContent: true,
+                content: {
+                    title: "Australia",
+                    text: "Crossing treacherous waters, humans finally reach the distant shores of Australia. The migration has been long and unforgiving, and the fragile ecosystems of countless islands along the way have been wiped out forever.",
+                    image: "../static/js/story_pildid/oceania.png", imageAlt: ""
+                },
             },
             Americas: {
                 name: "Americas",
@@ -108,7 +128,12 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: {},
                 unlockedUpgrades: [ "betterSaws" ],
-                content: { title: "Americas", text: "Add your Americas story here.", image: "../static/js/story_pildid/south_america.png", imageAlt: "" },
+                wantsContent: true,
+                content: {
+                    title: "Americas",
+                    text: "Taking giant leaps forward in technology and ambition, humanity now sets its sights on the final frontier: the Americas. The entire world is within their grasp, yet a critical question remains—what will be left to rule?",
+                    image: "../static/js/story_pildid/south_america.png", imageAlt: ""
+                },
             },
             coastalMigration: {
                 name: "Coastal Migration", category: "exploration", unlocked: 1, level: 0, maxLevel: 1,
@@ -148,7 +173,8 @@ class incrementalGame {
                 costPerLevel: 1,
                 upgradeCostCategories: { knowledge: 4, wood: 1.2 },
                 unlockedUpgrades: [  ],
-                content: { title: "Fire", text: "Add your fire discovery here.", image: "", imageAlt: "" },
+                wantsContent: true,
+                content: { title: "Fire", text: "The first humans have discovered fire. What changes will this bring?", image: "../static/js/story_pildid/fire.png", imageAlt: "" },
             },
             huntingGroupUnlock: {
                 name: "Hunting and Gathering Traditions", category: "category", unlocked: 1, level: 0, maxLevel: 1,
@@ -183,7 +209,6 @@ class incrementalGame {
                 content: { title: "Industry", text: "New sources of power multiply production and increase demand for materials." }
             },
         };
-
 
         this.Upgrades = {
             hoeUpgrade: {
@@ -241,7 +266,7 @@ class incrementalGame {
                 bonusPerLevel: 1.2,
                 upgradeCostCategories: { wood: 1.2 , iron: 2, knowledge: 4},
                 wantsContent: true,
-                content: { title: "Better saws", text: "Add your saws discovery here.", image: "", imageAlt: "" }
+                content: { title: "Better saws", text: "Add your saws discovery here.", image: "../static/js/story_pildid/sawmill.png", imageAlt: "" }
             },
             school: {
                 name: "School",
@@ -327,6 +352,7 @@ class incrementalGame {
         
         }
 }
+
 const game = new incrementalGame;
 function updateInfo() {
     game.gameTick();
@@ -351,8 +377,6 @@ async function startStopGame() {
     const startButton = document.getElementById("start_btn");
     if (startButton) startButton.remove();
 }
-
-
 
 function renderDiscoveredContinents() {
     const display = document.getElementById("discoveredContinents");

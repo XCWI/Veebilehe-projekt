@@ -292,7 +292,7 @@ body {
 .unlocked-content-item img {
     display: block;
     max-width: 100%;
-    max-height: 28rem;
+    max-height: 14rem;
     object-fit: contain;
     margin: 0.75rem 0;
 }
