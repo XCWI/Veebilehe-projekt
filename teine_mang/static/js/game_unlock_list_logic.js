@@ -33,7 +33,6 @@ function renderUnlockedContent(upgradeId) {
     if (!upgradeId || renderedDiscoveryIds.has(upgradeId)) return;
 
     const panel = document.getElementById("unlocked-content");
-    const entries = document.getElementById("unlocked-content-list");
     const field = document.getElementById("story-log");
     if (!field || typeof game === "undefined") return;
 

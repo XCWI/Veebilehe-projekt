@@ -17,7 +17,9 @@ function upgradeFunction(upgradeId) {
             game[rateKey] += bonus;
         }
     }
+    const levelBefore = upgrade.level;
     upgrade.level += 1;
+    addUpgradeStoryLog(upgrade, levelBefore);
     if (upgrade.wantsContent === true) {
         upgrade.contentRevealed = true;
         queueUpgradeContent(upgradeId);
@@ -51,7 +53,9 @@ function upgradeUnlockFunction(upgradeId) {
             game.unlockedUpgradeCategories.push(category);
         }
     }
+    const levelBefore = upgrade.level;
     upgrade.level += 1;
+    addUpgradeStoryLog(upgrade, levelBefore);
     if (upgrade.category?.toLowerCase() === "continent") {
         if (!game.discoveredContinents.includes(upgrade.name)) {
             game.discoveredContinents.push(upgrade.name);
@@ -68,4 +72,14 @@ function upgradeUnlockFunction(upgradeId) {
         showUpgradeCategory(selectedUpgradeCategory || "farming");
     }
     return true;
+}
+
+function addUpgradeStoryLog(upgrade, levelBefore) {
+    const field = document.getElementById("story-log");
+    if (!field) return;
+
+    const entry = document.createElement("p");
+    entry.className = "story-entry";
+    entry.textContent = ` › ${upgrade.name} lvl ${levelBefore} -> lvl ${upgrade.level < upgrade.maxLevel ? upgrade.level : "Max"}`;
+    field.prepend(entry);
 }
