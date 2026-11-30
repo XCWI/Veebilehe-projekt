@@ -25,6 +25,9 @@ class incrementalGame {
         // kas mäng jookseb indikaator
         this.gameRunning = 1;
         
+        // Piltide kaust
+        this.imagePath = "../static/js/story_pildid/";
+
         // erinevad statid ja nende juurde tulemise rate
         this.population = 9905.0; // Algne populatsioon
         this.growthRate =  0.1; // Kasvu määr (10%)
@@ -161,28 +164,27 @@ class incrementalGame {
                 initialCost: 8, costPerLevel: 1, upgradeCostCategories: { food: 1, knowledge: 1 },
                 unlockedUpgrades: ["seaCrossings"],
                 wantsContent: true,
-                content: { title: "Coastal Migration", text: "Following the coast opens new routes and reveals unfamiliar habitats—yet the sudden human presence disrupts delicate shorelines and puts coastal species under pressure." }
+                content: { title: "Coastal Migration", text: "Following the coast opens new routes and reveals unfamiliar habitats, yet the sudden human presence disrupts delicate shorelines and puts coastal species under pressure.", image: "../static/js/story_pildid/coast.jpg" }
             },
             seaCrossings: {
                 name: "Sea Crossings", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
                 initialCost: 14, costPerLevel: 1, upgradeCostCategories: { wood: 1, food: 1, knowledge: 1 },
                 unlockedUpgrades: ["Australia", "islandWaypoints"],
                 wantsContent: true,
-                content: { title: "Sea Crossings", text: "Boats carry people across the sea to Sahul and nearby islands. The arrival of humans on islands and their gradual settlement puts the local ecology under heavy strain, as isolated species have nowhere left to flee." }
+                content: { title: "Sea Crossings", text: "Boats carry people across the sea to Sahul and nearby islands. The arrival of humans on islands and their gradual settlement puts the local ecology under heavy strain, as isolated species have nowhere left to flee. About 88% of Sahul's megafauna went extinct since the humans first arrived there.", image: `${this.imagePath}diprotodon.png` }
             },
             beringiaWait: {
                 name: "Beringia Waiting Period", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
                 initialCost: 16, costPerLevel: 1, upgradeCostCategories: { food: 1, knowledge: 1 },
                 unlockedUpgrades: ["Americas"],
-                wantsContent: true,
-                content: { title: "Beringia", text: "The community pauses to prepare supplies and learn the region before continuing south. Preparing for the push south puts the local ecosystem under mounting strain, as resources are gathered at an unsustainable pace." }
+                wantsContent: false,
             },
             islandWaypoints: {
                 name: "Island Waypoints", category: "exploration", unlocked: 0, level: 0, maxLevel: 1,
                 initialCost: 18, costPerLevel: 1, upgradeCostCategories: { wood: 1, knowledge: 1 },
                 unlockedUpgrades: [],
                 wantsContent: true,
-                content: { title: "Island Waypoints", text: "Isolated island species are especially vulnerable to hunting and introduced animals." }
+                content: { title: "Island Waypoints", text: "Isolated island species are especially vulnerable to hunting and introduced animals.", image: `${imagePath}Giant_Echidna.png` }
             },
             fire: {
                 name: "Fire",
@@ -203,7 +205,7 @@ class incrementalGame {
                 unlockedUpgrades: ["spearsAtlatls", "trackingSkills", "travelGroupUnlock"],
                 unlockedCategories: ["hunting"],
                 wantsContent: true,
-                content: { title: "Hunting and Gathering", text: "New techniques improve food gathering and lets communities respond to changing wildlife." }
+                content: { title: "Hunting and Gathering", text: "Unlike other species humans developed not only a way to communicate about the current environment, but also to gossip, and talk about things outside their current domain. This allowed them to plan the attack before hand for better organisation." }
             },
             travelGroupUnlock: {
                 name: "Travel and Navigation", category: "category", unlocked: 0, level: 0, maxLevel: 1,
