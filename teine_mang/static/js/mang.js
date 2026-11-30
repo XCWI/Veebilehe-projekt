@@ -400,10 +400,13 @@ class incrementalGame {
             oceanBoats: { upgrades: ["seaCrossings"] },
             Americas: { upgrades: ["betterSaws"] }
         };
+        // seab kõik upgraded avastamata v.a. esimene ehk Aafrika ugprade
         for (const upgrades of [this.Upgrades, this.unlockingUpgrades]) {
             for (const upgrade of Object.values(upgrades)) upgrade.unlocked = 0;
         }
         this.unlockingUpgrades.Africa.unlocked = 1;
+
+        // kood tõlgendab "progression" tabeli ümber päris unlockingUpgrades viideteks
         for (const [upgradeId, unlocks] of Object.entries(progression)) {
             const upgrade = this.Upgrades[upgradeId] || this.unlockingUpgrades[upgradeId];
             if (!upgrade) continue;
