@@ -234,6 +234,7 @@ class incrementalGame {
             },
         });
 
+        this.Upgrades = {};
         // Lisatakse veel upgrade kasutades createRateUpgrade funktsiooni.
         Object.assign(this.Upgrades, {
             seedSelection: createRateUpgrade("Seed Selection", "farming", 8, { food: 0.5, knowledge: 1 }, { food: 3 }),
@@ -282,7 +283,6 @@ class incrementalGame {
             massProduction: createRateUpgrade("Mass Production", "industry", 34, { iron: 2, knowledge: 2 }, { wood: 3, iron: 3 })
         });
 
-        this.Upgrades = {};
         Object.assign(this.Upgrades, {
             hoeUpgrade: {
                 name: "Improved hoe",
@@ -300,7 +300,12 @@ class incrementalGame {
                 bonusPerLevel: 1.2,
                 // näiteks järgnev upgradeCostCategoris näitab, et woodRate-le lisandub 1 + 1.2 * 0 * 1.2, kui hetkel level = 0
                 upgradeCostCategories: { wood: 1.2, food: 0.8 },
-                wantsContent: false
+                wantsContent: true,
+                content: {
+                    title: "Agricultural revolution",
+                    text: "Discovering agricultur allowed humans to grow their numbers massively, thus overpowering the groups that didn't adapt to farming. So became farming the main way of human survival, and the standard today. Agricultural effects are being felt around the earth. Wheat has became the most succesful crop in the entirety of Earth's history in an evolutionary standpoint, and so have became a chickens, cows, sheep and other animals that we find on our dinner tables. Although their genes have been very successful, the same cannot be said about their individual lives. Piglets only see their mothers for the very first couple of weeks of their lives, before they are either separeted into groups or put into tiny cages, where they couldn't even turn around. While a wild pig could live up to 20 years, farm pigs are usually slaughtered at 6 months old. In human terms it would be same as living up to 32 months old, knowing your mother for 21 weeks, and spending the rest of your life in one position, in a cage.",
+                    image: "../static/js/story_pildid/pig_living_condition.jpg"
+                }
             },
             pickaxeUpgrade: {
                 name: "Stone tools",
@@ -362,7 +367,14 @@ class incrementalGame {
                 productionBonuses: { knowledge: 4 },
                 bonusPerLevel: 1.2,
                 upgradeCostCategories: { wood: 1.2 , stone: 2, knowledge: 2},
-                wantsContent: false
+                wantsContent: true,
+                content: {
+                    title: "School",
+                    text: "Perhaps one of the most influential human traits is teaching. It has allowed humanity to go from smashing stones together to create sparks, to forging metals such as copper and iron to create stronger and stronger tools, to discovering gunpowder, thus creating cannons and fire weapons. Essentially everything around us today is the after of passing knowledge, and building new stuff on that knowledge.",
+                    image: "../static/js/story_pildid/platos_university.webp",
+                    imageAlt: ""
+                }
+
             }
         });
 
