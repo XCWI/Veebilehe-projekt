@@ -438,7 +438,7 @@ class incrementalGame {
         // Arvutab elanikkonna toiduvajaduse ning vähendab puudujäägi korral rahvaarvu.
         const foodPerPersonPerSecond = 0.0005 / 60;
         const requiredFood = this.population * foodPerPersonPerSecond;
-        const consumedFood = Math.min(this.food, requiredFood);
+        const consumedFood = Math.min(this.foodRate/2, requiredFood);
         const foodShortfall = requiredFood - consumedFood;
 
         this.food -= consumedFood;
