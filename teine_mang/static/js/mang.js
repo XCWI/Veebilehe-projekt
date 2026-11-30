@@ -234,6 +234,53 @@ class incrementalGame {
             },
         });
 
+        // Lisatakse veel upgrade kasutades createRateUpgrade funktsiooni.
+        Object.assign(this.Upgrades, {
+            seedSelection: createRateUpgrade("Seed Selection", "farming", 8, { food: 0.5, knowledge: 1 }, { food: 3 }),
+            irrigationCanals: createRateUpgrade("Irrigation Canals", "farming", 18, { wood: 0.5, stone: 1 }, { food: 4 }),
+            terraceFarming: createRateUpgrade("Terrace Farming", "farming", 22, { stone: 1, knowledge: 1 }, { food: 3 }),
+
+            storagePits: createRateUpgrade("Storage Pits", "buildings", 8, { wood: 1, knowledge: 0.5 }, { food: 2 }),
+            permanentShelters: createRateUpgrade("Permanent Shelters", "buildings", 12, { wood: 1, stone: 1 }, { food: 1 }),
+            granaries: createRateUpgrade("Granaries", "buildings", 16, { wood: 1, stone: 0.5 }, { food: 3 }),
+            villageWorkshops: createRateUpgrade("Village Workshops", "buildings", 16, { wood: 1, knowledge: 1 }, { wood: 2, stone: 1 }),
+            sanitation: createRateUpgrade("Sanitation", "buildings", 22, { stone: 1, knowledge: 1.5 }, { knowledge: 2 }),
+
+            sledgesRollers: createRateUpgrade("Sledges and Rollers", "wood", 14, { wood: 1, knowledge: 1 }, { wood: 2, stone: 2 }),
+            timberFrames: createRateUpgrade("Timber Frames", "wood", 18, { wood: 1.5, iron: 0.5 }, { wood: 2, food: 1 }),
+
+            stoneBlades: createRateUpgrade("Stone Blades", "mining", 8, { stone: 1, knowledge: 0.5 }, { food: 2, stone: 1 }),
+            openPitQuarries: createRateUpgrade("Open-Pit Quarries", "mining", 14, { wood: 1, stone: 1 }, { stone: 3, iron: 1 }),
+            oreSmelting: createRateUpgrade("Ore Smelting", "mining", 18, { wood: 1, stone: 1, knowledge: 1 }, { iron: 2, knowledge: 1 }),
+            improvedFurnaces: createRateUpgrade("Improved Furnaces", "mining", 24, { iron: 1, knowledge: 1.5 }, { iron: 3 }),
+
+            oralTraditions: createRateUpgrade("Oral Traditions", "knowledge", 8, { food: 1 }, { knowledge: 2 }),
+            seasonalCalendars: createRateUpgrade("Seasonal Calendars", "knowledge", 12, { food: 1, knowledge: 0.5 }, { food: 2, knowledge: 1 }),
+            navigationLore: createRateUpgrade("Navigation Lore", "knowledge", 16, { wood: 1, knowledge: 1 }, { knowledge: 3 }),
+            sharedTechniques: createRateUpgrade("Shared Techniques", "knowledge", 20, { food: 1, knowledge: 1.5 }, { knowledge: 3, wood: 1 }),
+            naturalistRecords: createRateUpgrade("Naturalist Records", "knowledge", 22, { knowledge: 2 }, { knowledge: 3 }),
+            regionalKnowledge: createRateUpgrade("Regional Knowledge", "knowledge", 18, { food: 1, knowledge: 1 }, { knowledge: 3 }),
+
+            fireKnowledge: createRateUpgrade("Fire Knowledge", "nature", 8, { wood: 1, knowledge: 1 }, { food: 2, knowledge: 1 }, "Controlled fire helps people cook, travel, and change landscapes."),
+
+            spearsAtlatls: createRateUpgrade("Spears and Atlatls", "hunting", 8, { wood: 1, knowledge: 0.5 }, { food: 4 }),
+            trackingSkills: createRateUpgrade("Tracking Skills", "hunting", 10, { food: 1, knowledge: 0.5 }, { food: 2, knowledge: 1 }),
+
+            sewnClothing: createRateUpgrade("Sewn Clothing", "travel", 10, { food: 1, knowledge: 1 }, { food: 2 }),
+            hideShelters: createRateUpgrade("Hide Shelters", "travel", 12, { wood: 1, food: 1 }, { food: 2 }),
+            simpleRafts: createRateUpgrade("Simple Rafts", "travel", 14, { wood: 2, knowledge: 1 }, { wood: 2, knowledge: 1 }),
+            oceanBoats: createRateUpgrade("Ocean-Going Boats", "travel", 24, { wood: 2, iron: 1, knowledge: 2 }, { wood: 3, knowledge: 2 }),
+            routeMarkers: createRateUpgrade("Route Markers", "travel", 18, { wood: 1, knowledge: 2 }, { knowledge: 3 }),
+
+            sharedCamps: createRateUpgrade("Shared Camps", "society", 10, { food: 1, wood: 1 }, { food: 2, knowledge: 1 }),
+            regionalExchange: createRateUpgrade("Regional Exchange", "society", 16, { food: 1, knowledge: 1 }, { knowledge: 2, wood: 1 }),
+            tradeRoutes: createRateUpgrade("Trade Routes", "society", 22, { wood: 1, iron: 1, knowledge: 1 }, { knowledge: 3, food: 2 }),
+
+            waterMills: createRateUpgrade("Water Mills", "industry", 18, { wood: 1, stone: 1, knowledge: 1 }, { wood: 3, stone: 2 }),
+            coalSteam: createRateUpgrade("Coal and Steam", "industry", 28, { iron: 1.5, knowledge: 2 }, { iron: 4, wood: 2 }),
+            mechanizedFarming: createRateUpgrade("Mechanized Farming", "industry", 30, { iron: 2, knowledge: 2 }, { food: 5 }),
+            massProduction: createRateUpgrade("Mass Production", "industry", 34, { iron: 2, knowledge: 2 }, { wood: 3, iron: 3 })
+        });
 
         this.Upgrades = {};
         Object.assign(this.Upgrades, {
@@ -319,53 +366,7 @@ class incrementalGame {
             }
         });
 
-        // Lisatakse veel upgrade kasutades createRateUpgrade funktsiooni.
-        Object.assign(this.Upgrades, {
-            seedSelection: createRateUpgrade("Seed Selection", "farming", 8, { food: 0.5, knowledge: 1 }, { food: 3 }),
-            irrigationCanals: createRateUpgrade("Irrigation Canals", "farming", 18, { wood: 0.5, stone: 1 }, { food: 4 }),
-            terraceFarming: createRateUpgrade("Terrace Farming", "farming", 22, { stone: 1, knowledge: 1 }, { food: 3 }),
-
-            storagePits: createRateUpgrade("Storage Pits", "buildings", 8, { wood: 1, knowledge: 0.5 }, { food: 2 }),
-            permanentShelters: createRateUpgrade("Permanent Shelters", "buildings", 12, { wood: 1, stone: 1 }, { food: 1 }),
-            granaries: createRateUpgrade("Granaries", "buildings", 16, { wood: 1, stone: 0.5 }, { food: 3 }),
-            villageWorkshops: createRateUpgrade("Village Workshops", "buildings", 16, { wood: 1, knowledge: 1 }, { wood: 2, stone: 1 }),
-            sanitation: createRateUpgrade("Sanitation", "buildings", 22, { stone: 1, knowledge: 1.5 }, { knowledge: 2 }),
-
-            sledgesRollers: createRateUpgrade("Sledges and Rollers", "wood", 14, { wood: 1, knowledge: 1 }, { wood: 2, stone: 2 }),
-            timberFrames: createRateUpgrade("Timber Frames", "wood", 18, { wood: 1.5, iron: 0.5 }, { wood: 2, food: 1 }),
-
-            stoneBlades: createRateUpgrade("Stone Blades", "mining", 8, { stone: 1, knowledge: 0.5 }, { food: 2, stone: 1 }),
-            openPitQuarries: createRateUpgrade("Open-Pit Quarries", "mining", 14, { wood: 1, stone: 1 }, { stone: 3, iron: 1 }),
-            oreSmelting: createRateUpgrade("Ore Smelting", "mining", 18, { wood: 1, stone: 1, knowledge: 1 }, { iron: 2, knowledge: 1 }),
-            improvedFurnaces: createRateUpgrade("Improved Furnaces", "mining", 24, { iron: 1, knowledge: 1.5 }, { iron: 3 }),
-
-            oralTraditions: createRateUpgrade("Oral Traditions", "knowledge", 8, { food: 1 }, { knowledge: 2 }),
-            seasonalCalendars: createRateUpgrade("Seasonal Calendars", "knowledge", 12, { food: 1, knowledge: 0.5 }, { food: 2, knowledge: 1 }),
-            navigationLore: createRateUpgrade("Navigation Lore", "knowledge", 16, { wood: 1, knowledge: 1 }, { knowledge: 3 }),
-            sharedTechniques: createRateUpgrade("Shared Techniques", "knowledge", 20, { food: 1, knowledge: 1.5 }, { knowledge: 3, wood: 1 }),
-            naturalistRecords: createRateUpgrade("Naturalist Records", "knowledge", 22, { knowledge: 2 }, { knowledge: 3 }),
-            regionalKnowledge: createRateUpgrade("Regional Knowledge", "knowledge", 18, { food: 1, knowledge: 1 }, { knowledge: 3 }),
-
-            fireKnowledge: createRateUpgrade("Fire Knowledge", "nature", 8, { wood: 1, knowledge: 1 }, { food: 2, knowledge: 1 }, "Controlled fire helps people cook, travel, and change landscapes."),
-
-            spearsAtlatls: createRateUpgrade("Spears and Atlatls", "hunting", 8, { wood: 1, knowledge: 0.5 }, { food: 4 }),
-            trackingSkills: createRateUpgrade("Tracking Skills", "hunting", 10, { food: 1, knowledge: 0.5 }, { food: 2, knowledge: 1 }),
-
-            sewnClothing: createRateUpgrade("Sewn Clothing", "travel", 10, { food: 1, knowledge: 1 }, { food: 2 }),
-            hideShelters: createRateUpgrade("Hide Shelters", "travel", 12, { wood: 1, food: 1 }, { food: 2 }),
-            simpleRafts: createRateUpgrade("Simple Rafts", "travel", 14, { wood: 2, knowledge: 1 }, { wood: 2, knowledge: 1 }),
-            oceanBoats: createRateUpgrade("Ocean-Going Boats", "travel", 24, { wood: 2, iron: 1, knowledge: 2 }, { wood: 3, knowledge: 2 }),
-            routeMarkers: createRateUpgrade("Route Markers", "travel", 18, { wood: 1, knowledge: 2 }, { knowledge: 3 }),
-
-            sharedCamps: createRateUpgrade("Shared Camps", "society", 10, { food: 1, wood: 1 }, { food: 2, knowledge: 1 }),
-            regionalExchange: createRateUpgrade("Regional Exchange", "society", 16, { food: 1, knowledge: 1 }, { knowledge: 2, wood: 1 }),
-            tradeRoutes: createRateUpgrade("Trade Routes", "society", 22, { wood: 1, iron: 1, knowledge: 1 }, { knowledge: 3, food: 2 }),
-
-            waterMills: createRateUpgrade("Water Mills", "industry", 18, { wood: 1, stone: 1, knowledge: 1 }, { wood: 3, stone: 2 }),
-            coalSteam: createRateUpgrade("Coal and Steam", "industry", 28, { iron: 1.5, knowledge: 2 }, { iron: 4, wood: 2 }),
-            mechanizedFarming: createRateUpgrade("Mechanized Farming", "industry", 30, { iron: 2, knowledge: 2 }, { food: 5 }),
-            massProduction: createRateUpgrade("Mass Production", "industry", 34, { iron: 2, knowledge: 2 }, { wood: 3, iron: 3 })
-        });
+        
         // Edenemisreeglid määravad, millised täiustused ja kategooriad iga ost avab.
         const progression = {
             Africa: { upgrades: ["fire", "huntingGroupUnlock"], categories: ["nature", "knowledge"] },
