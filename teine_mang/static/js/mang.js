@@ -184,7 +184,7 @@ class incrementalGame {
                 initialCost: 18, costPerLevel: 1, upgradeCostCategories: { wood: 1, knowledge: 1 },
                 unlockedUpgrades: [],
                 wantsContent: true,
-                content: { title: "Island Waypoints", text: "Isolated island species are especially vulnerable to hunting and introduced animals.", image: `${imagePath}Giant_Echidna.png` }
+                content: { title: "Island Waypoints", text: "Isolated island species are especially vulnerable to hunting and introduced animals.", image: `${this.imagePath}Giant_Echidna.png` }
             },
             fire: {
                 name: "Fire",
@@ -205,7 +205,9 @@ class incrementalGame {
                 unlockedUpgrades: ["spearsAtlatls", "trackingSkills", "travelGroupUnlock"],
                 unlockedCategories: ["hunting"],
                 wantsContent: true,
-                content: { title: "Hunting and Gathering", text: "Unlike other species humans developed not only a way to communicate about the current environment, but also to gossip, and talk about things outside their current domain. This allowed them to plan the attack before hand for better organisation." }
+                content: { title: "Hunting and Gathering", text: "Unlike other species humans developed not only a way to communicate about the current environment, but also to gossip, and talk about things outside their current domain. This allowed them to plan the attack before hand for better organisation.",
+                    image: `${this.imagePath}hunt.jpg`
+                }
             },
             travelGroupUnlock: {
                 name: "Travel and Navigation", category: "category", unlocked: 0, level: 0, maxLevel: 1,
@@ -213,7 +215,7 @@ class incrementalGame {
                 unlockedUpgrades: ["sewnClothing", "hideShelters", "simpleRafts", "oceanBoats", "routeMarkers", "societyGroupUnlock"],
                 unlockedCategories: ["travel"],
                 wantsContent: true,
-                content: { title: "Travel and Navigation", text: "Clothing, shelters, and boats open routes into new climates and across the sea This capability leaving no corner of the natural world untouched by human expansion.." }
+                content: { title: "Travel and Navigation", text: "Clothing, shelters, and boats open routes into new climates and across the sea, leaving only the most harshest corners untouched." }
             },
             societyGroupUnlock: {
                 name: "Society and Trade", category: "category", unlocked: 0, level: 0, maxLevel: 1,
@@ -221,7 +223,9 @@ class incrementalGame {
                 unlockedUpgrades: ["sharedCamps", "regionalExchange", "tradeRoutes", "industryGroupUnlock"],
                 unlockedCategories: ["society"],
                 wantsContent: true,
-                content: { title: "Society and Trade", text: "Larger communities share knowledge, tools, and resources across regions—accelerating human expansion while stretching local ecosystems even thinner." }
+                content: { 
+                    title: "Society and Trade", text: "Larger communities share knowledge, tools, and resources across regions—accelerating human expansion while stretching local ecosystems even thinner.",
+                    image: `${this.imagePath}statue.jpg`}
             },
             industryGroupUnlock: {
                 name: "Industry", category: "category", unlocked: 0, level: 0, maxLevel: 1,
@@ -231,7 +235,8 @@ class incrementalGame {
                 wantsContent: true,
                 content: {
                     title: "Industry",
-                    text: "New sources of power multiply production and increase demand for materials. A growing demand for resources forces humans to dig deeper into existing mines and carve out countless new ones—tearing up the land and destroying vital animal habitats in the process."
+                    text: "New sources of power multiply production and increase demand for materials. A growing demand for resources forces humans to dig deeper into existing mines and carve out countless new ones—tearing up the land and destroying vital animal habitats in the process.",
+                    image: `${this.imagePath}Coal_mining.jpg`
                 }
             },
         });
